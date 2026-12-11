@@ -342,7 +342,7 @@
                 <div class="ticket-head">
                     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                         <strong>#${escapeHtml(item.id)}</strong>
-                        <span class="badge ${item.type === 'escalation' ? 'badge-none' : 'badge-override'}">${item.type === 'escalation' ? 'Escalation' : 'Inquiry'}</span>
+                        <span class="badge ${item.type === 'escalation' ? 'badge-none' : (item.type === 'callback' ? 'badge-category' : 'badge-override')}">${item.type === 'escalation' ? 'Escalation' : (item.type === 'callback' ? '2-Min Callback' : 'Inquiry')}</span>
                         <span class="badge ${item.status === 'resolved' ? 'badge-category' : 'badge-fallback'}">${escapeHtml(item.status || 'open')}</span>
                     </div>
                     <div style="display:flex;gap:8px;">
@@ -351,7 +351,7 @@
                     </div>
                 </div>
                 <div class="ticket-meta">
-                    <strong>From:</strong> ${escapeHtml(item.name)} (${escapeHtml(item.email)}) &bull;
+                    <strong>From:</strong> ${escapeHtml(item.name)}${item.email ? ` (${escapeHtml(item.email)})` : ''}${item.phone ? ` &bull; <strong>Phone:</strong> <a href="tel:${escapeHtml(item.phone.replace(/[^+\d]/g, ''))}">${escapeHtml(item.phone)}</a>` : ''} &bull;
                     <strong>Date:</strong> ${escapeHtml(new Date(item.createdAt).toLocaleString())}
                     ${item.category ? ` &bull; <strong>Category:</strong> ${escapeHtml(item.category)}` : ''}
                     ${item.expertName ? ` &bull; <strong>Expert:</strong> ${escapeHtml(item.expertName)}` : ''}

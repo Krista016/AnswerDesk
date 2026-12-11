@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/hero-bg.png?v=20261021_v5" fetchpriority="high">
-    <link rel="stylesheet" href="index.css?v=20261211_v1">
+    <link rel="stylesheet" href="index.css?v=20261211_v2">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#123e35">
     <meta property="og:type" content="website">
@@ -53,7 +53,7 @@
       }
     }
     </script>
-    <link rel="stylesheet" href="mobile-nav.css?v=20261211_v1">
+    <link rel="stylesheet" href="mobile-nav.css?v=20261211_v2">
 </head>
 <body class="support-page" id="supportPage">
 
@@ -297,6 +297,14 @@
                 <span class="phone-number" id="callPanelPhoneNumberVisible"></span>
             </a>
         </div>
+        <div class="callback-request-box">
+            <div class="callback-divider"><span>or get a free 2-min callback</span></div>
+            <form id="callbackRequestForm" class="callback-form-row">
+                <input type="tel" id="callbackPhoneInput" class="callback-phone-input" placeholder="Your phone number..." autocomplete="tel" required>
+                <button type="submit" id="callbackSubmitBtn" class="callback-submit-btn">Call Me in 2 Min</button>
+            </form>
+            <div id="callbackStatusMsg" class="callback-status-msg" aria-live="polite"></div>
+        </div>
         <div class="call-panel-trust">
             <span>&#128274; 100% Confidential</span>
             <span>&#9889; Avg. 2 Min Connect</span>
@@ -304,8 +312,8 @@
     </div>
 
     <script src="site-config.js?v=20261127_v1"></script>
-    <script src="app.js?v=20261127_v26"></script>
-    <script src="cookie-banner.js?v=20261211_v1" defer></script>
+    <script src="app.js?v=20261211_v2"></script>
+    <script src="cookie-banner.js?v=20261211_v2" defer></script>
     <script src="/analytics.js?v=20261127_v4" defer></script>
     <script src="mobile-nav.js?v=20261127_v5" defer></script>
 </body>

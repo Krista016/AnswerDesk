@@ -690,6 +690,69 @@
     const callPanelCloseBtn = document.getElementById('callPanelClose');
     if (callPanelCloseBtn) callPanelCloseBtn.addEventListener('click', closeCallPanel);
 
+    const callbackForm = document.getElementById('callbackRequestForm');
+    const callbackPhoneInput = document.getElementById('callbackPhoneInput');
+    const callbackSubmitBtn = document.getElementById('callbackSubmitBtn');
+    const callbackStatusMsg = document.getElementById('callbackStatusMsg');
+    if (callbackForm && callbackPhoneInput && callbackSubmitBtn) {
+        callbackForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const phone = callbackPhoneInput.value.trim();
+            if (phone.replace(/\D/g, '').length < 7) {
+                if (callbackStatusMsg) {
+                    callbackStatusMsg.className = 'callback-status-msg err';
+                    callbackStatusMsg.textContent = 'Please enter a valid phone number.';
+                }
+                return;
+            }
+            callbackSubmitBtn.disabled = true;
+            callbackSubmitBtn.textContent = 'Sending...';
+            if (callbackStatusMsg) {
+                callbackStatusMsg.className = 'callback-status-msg';
+                callbackStatusMsg.textContent = '';
+            }
+            const summaryLines = geminiHistory.map(h => h.user).filter(Boolean).slice(-4).join(' | ');
+            try {
+                const res = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        type: 'callback',
+                        phone,
+                        category: detectedCategory || 'general',
+                        subject: '2-Minute Callback Request',
+                        message: summaryLines
+                            ? `Requested 2-min callback from Live Chat. Issue summary: ${summaryLines}`
+                            : 'Requested 2-min callback from Live Chat.'
+                    })
+                });
+                const json = await res.json().catch(() => ({}));
+                if (!res.ok || !json.success) {
+                    throw new Error(json.error || 'Could not submit callback request.');
+                }
+                if (window.AnswerDeskAnalytics && typeof window.AnswerDeskAnalytics.track === 'function') {
+                    window.AnswerDeskAnalytics.track('form_submit', {
+                        form: 'callback_2min',
+                        category: detectedCategory || 'general'
+                    });
+                }
+                if (callbackStatusMsg) {
+                    callbackStatusMsg.className = 'callback-status-msg ok';
+                    callbackStatusMsg.textContent = `Confirmed (#${json.ticketId})! A verified expert will call ${phone} within ~2 minutes.`;
+                }
+                callbackPhoneInput.value = '';
+            } catch (err) {
+                if (callbackStatusMsg) {
+                    callbackStatusMsg.className = 'callback-status-msg err';
+                    callbackStatusMsg.textContent = err.message || 'Unable to submit right now. Please dial directly above.';
+                }
+            } finally {
+                callbackSubmitBtn.disabled = false;
+                callbackSubmitBtn.textContent = 'Call Me in 2 Min';
+            }
+        });
+    }
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             const expertOverlay = document.getElementById('expertPopupOverlay');
@@ -1049,7 +1112,7 @@
         const optionsDiv = document.createElement('div');
         optionsDiv.className = 'connect-options-pro';
 
-        const expertTitle = options.expertRole ? options.expertRole : 'Independent Specialist';
+        const expertTitle = options.expertRole ? options.expertRole : 'Verified Expert';
         const phoneRes = getDynamicPhoneResolution(detectedCategory, options.expertPhone);
 
         const callOptionHtml = phoneRes.dialable ? `
@@ -1061,7 +1124,7 @@
                 </div>
                 <div class="option-pro-content">
                     <span class="option-pro-title">Call ${escapeHtmlSafe(expertTitle)}</span>
-                    <span class="option-pro-desc">Direct phone connection (${escapeHtmlSafe(phoneRes.display)})</span>
+                    <span class="option-pro-desc">Direct phone (${escapeHtmlSafe(phoneRes.display)}) &bull; $0 upfront</span>
                 </div>
                 <div class="option-pro-right">
                     <span class="badge-recommended">★ RECOMMENDED</span>
@@ -1097,15 +1160,21 @@
         const chatBtn = optionsDiv.querySelector('.chat-option-pro');
 
         if (callBtn) {
-            callBtn.addEventListener('click', async () => {
+            callBtn.addEventListener('click', () => {
                 optionsDiv.remove();
                 lastMessageType = 'user';
                 addMessage('Yes, phone call please', 'user');
-                showTypingIndicator();
-                await new Promise(r => setTimeout(r, 1200));
-                removeTypingIndicator();
                 addMessage("Great choice! Connecting you with an expert over the phone now, and I've attached your full summary.", 'bot');
                 showCallDetailsPanel(options.ctaHeadline);
+                if (window.innerWidth <= 768 && phoneRes.dialable && phoneRes.telUri) {
+                    if (window.AnswerDeskAnalytics && typeof window.AnswerDeskAnalytics.track === 'function') {
+                        window.AnswerDeskAnalytics.track('call_click', {
+                            category: detectedCategory || 'general',
+                            source: 'chat_1tap_mobile'
+                        });
+                    }
+                    window.location.href = phoneRes.telUri;
+                }
             });
         }
 
@@ -1201,8 +1270,8 @@
         messageCount++;
 
         const requestStartedAt = Date.now();
-        const READING_PAUSE_MS = 400;
-        // Brief human reading pause before typing indicator appears, matching Pearl UX
+        const READING_PAUSE_MS = 120;
+        // Brief reading pause before typing indicator appears
         const readingTimer = setTimeout(() => {
             showTypingIndicator();
         }, READING_PAUSE_MS);
@@ -1228,14 +1297,14 @@
             const aiData = json.data;
             const replyLen = (aiData.reply_text || '').length;
 
-            // Balanced AskTech-style human typing pacing (never instant/robotic, never sluggish)
+            // Snappy human pacing without stacking extra delay on live API latency
             let targetTotalMs;
             if (aiData.stage === 'greeting') {
-                targetTotalMs = clampMs(2100 + replyLen * 7, 2200, 2600);
+                targetTotalMs = clampMs(900 + replyLen * 3, 900, 1200);
             } else if (aiData.stage === 'summary_confirm') {
-                targetTotalMs = clampMs(3400 + replyLen * 8, 3800, 4800);
+                targetTotalMs = clampMs(1100 + replyLen * 3, 1100, 1500);
             } else {
-                targetTotalMs = clampMs(2400 + replyLen * 11, 2800, 4200);
+                targetTotalMs = clampMs(950 + replyLen * 4, 950, 1400);
             }
 
             // Ensure typing indicator renders visibly before delivering reply

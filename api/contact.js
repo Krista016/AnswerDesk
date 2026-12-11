@@ -48,20 +48,42 @@ module.exports = async function handler(req, res) {
         return sendJson(res, 400, { success: false, error: err.message });
     }
 
-    const type = body.type === 'escalation' ? 'escalation' : 'general';
-    const name = cleanStr(body.name || '', 120);
+    const type = body.type === 'escalation' ? 'escalation' : (body.type === 'callback' ? 'callback' : 'general');
+    const name = cleanStr(body.name || (type === 'callback' ? 'Callback Request' : ''), 120);
     const emailInfo = normalizeEmail(body.email || '');
+    const phone = cleanStr(body.phone || '', 30);
 
-    if (!name || !emailInfo.valid) {
+    if (type === 'callback') {
+        const digits = phone.replace(/\D/g, '');
+        if (digits.length < 7) {
+            return sendJson(res, 400, { success: false, error: 'Please enter a valid phone number (at least 7 digits).' });
+        }
+    } else if (!name || !emailInfo.valid) {
         return sendJson(res, 400, { success: false, error: 'Please provide your name and a valid email address.' });
     }
 
-    const prefix = type === 'escalation' ? 'ESC' : 'INQ';
+    const prefix = type === 'escalation' ? 'ESC' : (type === 'callback' ? 'CBK' : 'INQ');
     const ticketId = `${prefix}-${Math.floor(100000 + Math.random() * 900000)}`;
     const createdAt = new Date().toISOString();
 
     let record;
-    if (type === 'escalation') {
+    if (type === 'callback') {
+        const category = cleanStr(body.category || 'general', 80);
+        const subject = cleanStr(body.subject || '2-Minute Callback Request', 180);
+        const details = cleanStr(body.message || 'Requested an immediate 2-minute expert callback from Live Chat.', 2500);
+        record = {
+            id: ticketId,
+            type: 'callback',
+            status: 'open',
+            createdAt,
+            name,
+            email: emailInfo.valid ? emailInfo.email : '',
+            phone,
+            category,
+            subject,
+            details
+        };
+    } else if (type === 'escalation') {
         const expertName = cleanStr(body.expertName || '', 120);
         const category = cleanStr(body.category || '', 80);
         const sessionId = cleanStr(body.sessionId || '', 80);

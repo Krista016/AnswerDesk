@@ -294,10 +294,49 @@ body {
     font-size: 12px;
     color: #cbd5e1;
     text-align: center;
-    margin: -14px auto 22px;
+    margin: -10px auto 20px;
     max-width: 560px;
     line-height: 1.5;
     padding: 0 8px;
+}
+
+.hero-symptom-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 680px;
+    margin: -12px auto 20px;
+    padding: 0 8px;
+}
+
+.symptom-chips-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #b8e3d6;
+    margin-right: 2px;
+}
+
+.symptom-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.symptom-chip:hover {
+    background: rgba(39, 139, 125, 0.85);
+    border-color: rgba(94, 234, 212, 0.65);
+    transform: translateY(-1px);
 }
 
 .hero-search-btn {
@@ -3217,7 +3256,23 @@ body {
     }
 
     .hero-medical-advisory {
-        margin: 0 auto 18px !important;
+        margin: 0 auto 14px !important;
+        font-size: 11.5px !important;
+    }
+
+    .hero-symptom-chips {
+        margin: -6px auto 14px !important;
+        gap: 6px !important;
+    }
+
+    .symptom-chips-label {
+        width: 100%;
+        font-size: 11px;
+        margin-bottom: 1px;
+    }
+
+    .symptom-chip {
+        padding: 5px 10px !important;
         font-size: 11.5px !important;
     }
 

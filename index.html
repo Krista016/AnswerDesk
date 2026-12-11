@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="home.css?v=20261211_v1">
+    <link rel="stylesheet" href="home.css?v=20261211_v2">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#123e35">
     <meta property="og:type" content="website">
@@ -99,7 +99,7 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="mobile-nav.css?v=20261211_v1">
+    <link rel="stylesheet" href="mobile-nav.css?v=20261211_v2">
 </head>
 <body>
     <header class="site-header" id="siteHeader">
@@ -140,6 +140,15 @@
                     <input type="text" class="hero-search-input" id="heroSearchInput" placeholder="Describe your issue or ask a question..." autocomplete="off">
                 </div>
                 <button class="hero-search-btn" id="heroSearchBtn">Ask an Expert</button>
+            </div>
+            <div class="hero-symptom-chips" aria-label="Common urgent issues">
+                <span class="symptom-chips-label">Common right now:</span>
+                <a href="/support?q=My%20PayPal%20account%20has%20a%20hold%20or%20limitation" class="symptom-chip" data-chip="crypto">PayPal hold / locked</a>
+                <a href="/support?q=Outlook%20won%27t%20send%20or%20receive%20emails" class="symptom-chip" data-chip="microsoft">Outlook won't send</a>
+                <a href="/support?q=Windows%20Update%20error%20or%20BitLocker%20recovery%20key" class="symptom-chip" data-chip="microsoft">Windows / BitLocker</a>
+                <a href="/support?q=My%20Apple%20ID%20is%20locked%20or%20disabled" class="symptom-chip" data-chip="ios">Apple ID locked</a>
+                <a href="/support?q=My%20printer%20or%20Wi-Fi%20is%20offline" class="symptom-chip" data-chip="general">Printer / Wi-Fi offline</a>
+                <a href="/support?q=I%20need%20urgent%20help%20with%20an%20appliance%2C%20pet%2C%20or%20vehicle" class="symptom-chip" data-chip="appliances">Appliance / Pet / Car</a>
             </div>
             <div class="hero-medical-advisory">
                 For physical emergencies, please immediately call 911 or your local emergency services.
@@ -764,6 +773,17 @@
                     }
                 });
             }
+            document.querySelectorAll('.symptom-chip').forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    if (window.AnswerDeskAnalytics && typeof window.AnswerDeskAnalytics.track === 'function') {
+                        window.AnswerDeskAnalytics.track('cta_click', {
+                            cta_id: 'hero_symptom_chip',
+                            cta_label: chip.textContent.trim(),
+                            category: chip.dataset.chip || 'general'
+                        });
+                    }
+                });
+            });
 
             // Floating chat toggle
             if (floatingChatBtn) {
@@ -935,7 +955,7 @@
         })();
     </script>
     <script src="site-config.js?v=20261127_v1"></script>
-    <script src="cookie-banner.js?v=20261211_v1" defer></script>
+    <script src="cookie-banner.js?v=20261211_v2" defer></script>
     <script src="/analytics.js?v=20261127_v4" defer></script>
     <script src="mobile-nav.js?v=20261127_v5" defer></script>
 </body>

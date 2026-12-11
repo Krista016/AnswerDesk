@@ -12,9 +12,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/index.css?v=20261211_v1">
-    <link rel="stylesheet" href="/articles.css?v=20261211_v1">
-    <link rel="stylesheet" href="/mobile-nav.css?v=20261211_v1">
+    <link rel="stylesheet" href="/index.css?v=20261211_v2">
+    <link rel="stylesheet" href="/articles.css?v=20261211_v2">
+    <link rel="stylesheet" href="/mobile-nav.css?v=20261211_v2">
     <meta name="theme-color" content="#123e35">
 
     <meta property="og:type" content="article">
@@ -205,7 +205,7 @@
             <div class="guide-top-actions">
                 <a href="/articles" class="back-to-articles-btn">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-                    Browse All 704 Guides
+                    Browse All 710 Guides
                 </a>
                 <a href="/guides/category/antivirus" class="back-to-category-link">
                     More in Antivirus &amp; Security Suites &rarr;
@@ -236,6 +236,16 @@
                 <div class="ai-answer-badge">&#9889; Quick Expert Answer &bull; Kaspersky / UltraAV Migration, ESET, Webroot, Trend Micro &amp; Cross-Antivirus Issues</div>
                 <p itemprop="text">Following the 2024 US Commerce Department ban on Kaspersky, Kaspersky pushed a forced migration update transitioning US customers to <strong>UltraAV</strong> (Pango Group). If you do not want UltraAV, uninstall both <strong>UltraAV</strong> and <strong>UltraVPN</strong> under <strong>Settings &gt; Apps &gt; Installed apps</strong> (rebooting into Safe Mode if self-protection resists) and verify <strong>Windows Defender</strong> immediately activates in Windows Security.</p>
             </div>
+
+        <div class="guide-inline-expert-box" id="guideInlineExpertBox">
+            <div class="guide-inline-badge"><span class="inline-live-dot" aria-hidden="true"></span>Antivirus &amp; Security Suites Experts Online 24/7 &bull; Avg. 2 Min &bull; $0 Upfront</div>
+            <h3 class="guide-inline-heading">Want a verified Antivirus &amp; Security Suites expert to walk you through this right now?</h3>
+            <form class="guide-inline-form" id="guideInlineForm" data-default-topic="Why was Kaspersky automatically uninstalled and replaced by UltraAV on my US Windows PC—and how do I remove UltraAV?" data-cat="antivirus">
+                <input type="text" class="guide-inline-input" id="guideInlineInput" placeholder="Describe your exact error or step you're stuck on..." aria-label="Describe your issue">
+                <button type="submit" class="guide-inline-btn">Start Live Chat &rarr;</button>
+            </form>
+            <p class="guide-inline-subnote">Your guide topic is pre-loaded automatically &mdash; pay only after your issue is solved.</p>
+        </div>
 
             <section class="guide-checklist-card" aria-label="Before you begin checklist">
                 <h2>Before You Start: Quick Pre-Check</h2>
@@ -378,6 +388,17 @@
         </div>
     </main>
 
+    <div class="guide-sticky-bar" id="guideStickyBar" aria-label="Live Expert Support Bar">
+        <div class="guide-sticky-info">
+            <span class="inline-live-dot" aria-hidden="true"></span>
+            <div class="guide-sticky-copy">
+                <strong>Stuck on this step?</strong>
+                <span>Antivirus &amp; Security Suites Experts 24/7</span>
+            </div>
+        </div>
+        <a href="/support?q=Why%20was%20Kaspersky%20automatically%20uninstalled%20and%20replaced%20by%20UltraAV%20on%20my%20US%20Windows%20PC%E2%80%94and%20how%20do%20I%20remove%20UltraAV%3F" class="guide-sticky-cta" id="guideStickyCta" data-cat="antivirus">Chat Now &rarr;</a>
+    </div>
+
     
     <footer class="site-footer">
         <div class="section-container">
@@ -485,10 +506,34 @@
                 msg.style.display = 'inline-flex';
             });
         }
+        var inlineForm = document.getElementById('guideInlineForm');
+        var inlineInput = document.getElementById('guideInlineInput');
+        if (inlineForm) {
+            inlineForm.addEventListener('submit', function(e){
+                e.preventDefault();
+                var cat = inlineForm.getAttribute('data-cat') || '';
+                var defTopic = inlineForm.getAttribute('data-default-topic') || '';
+                var typed = inlineInput ? inlineInput.value.trim() : '';
+                var query = typed ? (defTopic ? defTopic + ' — ' + typed : typed) : defTopic;
+                if (window.AnswerDeskAnalytics && typeof window.AnswerDeskAnalytics.track === 'function') {
+                    window.AnswerDeskAnalytics.track('cta_click', { cta_id: 'guide_inline_chat', cta_label: 'Guide Inline Ask Expert', category: cat });
+                }
+                window.location.href = '/support?q=' + encodeURIComponent(query);
+            });
+        }
+        var stickyCta = document.getElementById('guideStickyCta');
+        if (stickyCta) {
+            stickyCta.addEventListener('click', function(){
+                var cat = stickyCta.getAttribute('data-cat') || '';
+                if (window.AnswerDeskAnalytics && typeof window.AnswerDeskAnalytics.track === 'function') {
+                    window.AnswerDeskAnalytics.track('cta_click', { cta_id: 'guide_sticky_mobile', cta_label: 'Guide Sticky Mobile Chat', category: cat });
+                }
+            });
+        }
     })();
     </script>
-    <script src="/cookie-banner.js?v=20261211_v1" defer></script>
-    <script src="/mobile-nav.js?v=20261211_v1" defer></script>
-    <script src="/analytics.js?v=20261211_v1" defer></script>
+    <script src="/cookie-banner.js?v=20261211_v2" defer></script>
+    <script src="/mobile-nav.js?v=20261211_v2" defer></script>
+    <script src="/analytics.js?v=20261211_v2" defer></script>
 </body>
 </html>

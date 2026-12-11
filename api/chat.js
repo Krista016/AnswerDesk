@@ -667,8 +667,25 @@ function runFallbackPearlFlow({ message, history, prevIntake, specialistHandoff,
     const ci = catInfo();
     const questions = DOMAIN_PLAYBOOK_QUESTIONS[state.category] || DOMAIN_PLAYBOOK_QUESTIONS.general;
 
-    // Ask the domain-specific sequence of clarifying questions (3-5 turns) before summarizing!
-    if (state.stepIndex < questions.length) {
+    // Fast-track directly to channel choice if user explicitly asks to call/speak to a human
+    if (isPhoneChoice(message)) {
+        state.stage = 'channel_choice';
+        return {
+            stage: 'channel_choice',
+            reply_text: `Got it! Let's connect you right away. How would you like to connect with our **${ci.expert}** — phone call or online chat? I recommend a phone call for fastest resolution.`,
+            category: state.category,
+            expert_role: ci.expert,
+            phone_number: phoneFor(state.category),
+            cta_headline: `Get help with ${state.topic || ci.label}`,
+            summary_bullets: state.facts,
+            show_channel_cards: true,
+            intake_state: state
+        };
+    }
+
+    // Ask 1-2 short domain-specific clarifying questions before summarizing
+    const maxSteps = Math.min(2, questions.length);
+    if (state.stepIndex < maxSteps) {
         const q = questions[state.stepIndex](state);
         state.stepIndex += 1;
         state.stage = 'intake';

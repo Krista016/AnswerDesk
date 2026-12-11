@@ -2004,6 +2004,84 @@ body.support-page .site-footer .section-container {
     font-weight: 600;
 }
 
+.callback-request-box {
+    margin: 2px 0 14px;
+    padding-top: 10px;
+    border-top: 1px dashed #d1e3dc;
+}
+
+.callback-divider {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+}
+
+.callback-form-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.callback-phone-input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 14px;
+    font-family: inherit;
+    color: #0f172a;
+    outline: none;
+}
+
+.callback-phone-input:focus {
+    border-color: #278b7d;
+    box-shadow: 0 0 0 3px rgba(39, 139, 125, 0.14);
+}
+
+.callback-submit-btn {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 9px;
+    background: #123e35;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+}
+
+.callback-submit-btn:hover {
+    background: #1e6d62;
+}
+
+.callback-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.callback-status-msg {
+    margin-top: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    min-height: 16px;
+}
+
+.callback-status-msg.ok {
+    color: #047857;
+}
+
+.callback-status-msg.err {
+    color: #dc2626;
+}
+
 .call-panel-close {
     position: absolute;
     top: 12px;

@@ -22,8 +22,8 @@ const SITE_ORIGIN = (process.env.SITE_ORIGIN || 'https://answerdesk.online').rep
 const LAST_MOD = '2026-12-11';
 const DISPLAY_DATE = 'December 2026';
 const INDEXNOW_KEY = 'a7d94f2b8e1c4a6d9b3f5e2c8a1d7f4e';
-const CSS_VER = '20261211_v1';
-const JS_VER = '20261211_v1';
+const CSS_VER = '20261211_v2';
+const JS_VER = '20261211_v2';
 
 const CATEGORIES = [
     {
@@ -725,6 +725,21 @@ function renderGuidePage(article, relatedGuides) {
     const catHubUrl = `${SITE_ORIGIN}/guides/category/${catObj.id}`;
     const catHubPath = `/guides/category/${catObj.id}`;
     const { mainBodyHtml, howToSteps, faqs, faqSchemaEntities, directAnswerText } = buildGuideBodyAndSchemaData(article);
+    const supportPrefillUrl = `/support?q=${encodeURIComponent(article.title)}`;
+    const inlineExpertBoxHtml = `
+        <div class="guide-inline-expert-box" id="guideInlineExpertBox">
+            <div class="guide-inline-badge"><span class="inline-live-dot" aria-hidden="true"></span>${esc(catObj.label)} Experts Online 24/7 &bull; Avg. 2 Min &bull; $0 Upfront</div>
+            <h3 class="guide-inline-heading">Want a verified ${esc(catObj.label)} expert to walk you through this right now?</h3>
+            <form class="guide-inline-form" id="guideInlineForm" data-default-topic="${esc(article.title)}" data-cat="${esc(catObj.id)}">
+                <input type="text" class="guide-inline-input" id="guideInlineInput" placeholder="Describe your exact error or step you're stuck on..." aria-label="Describe your issue">
+                <button type="submit" class="guide-inline-btn">Start Live Chat &rarr;</button>
+            </form>
+            <p class="guide-inline-subnote">Your guide topic is pre-loaded automatically &mdash; pay only after your issue is solved.</p>
+        </div>`;
+    const aiAnswerBlockRe = /(<div class="ai-direct-answer"[\s\S]*?<p itemprop="text">[\s\S]*?<\/p>\s*<\/div>)/i;
+    const enhancedBodyHtml = aiAnswerBlockRe.test(mainBodyHtml)
+        ? mainBodyHtml.replace(aiAnswerBlockRe, `$1\n${inlineExpertBoxHtml}`)
+        : `${inlineExpertBoxHtml}\n${mainBodyHtml}`;
 
     const metaDesc = truncateText(directAnswerText, 158);
     const pageTitle = `${truncateText(article.title, 96)} | AnswerDesk`;
@@ -868,7 +883,7 @@ ${schemaJson}
             <div class="guide-top-actions">
                 <a href="/articles" class="back-to-articles-btn">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-                    Browse All 704 Guides
+                    Browse All 710 Guides
                 </a>
                 <a href="${esc(catHubPath)}" class="back-to-category-link">
                     More in ${esc(catObj.label)} &rarr;
@@ -894,7 +909,7 @@ ${schemaJson}
                 </div>
 
                 <div class="reader-content" itemprop="articleBody">
-                    ${mainBodyHtml}
+                    ${enhancedBodyHtml}
                 </div>
 
                 <section class="guide-faq-section" aria-label="Frequently Asked Questions">
@@ -934,6 +949,17 @@ ${schemaJson}
         </div>
     </main>
 
+    <div class="guide-sticky-bar" id="guideStickyBar" aria-label="Live Expert Support Bar">
+        <div class="guide-sticky-info">
+            <span class="inline-live-dot" aria-hidden="true"></span>
+            <div class="guide-sticky-copy">
+                <strong>Stuck on this step?</strong>
+                <span>${esc(catObj.label)} Experts 24/7</span>
+            </div>
+        </div>
+        <a href="${esc(supportPrefillUrl)}" class="guide-sticky-cta" id="guideStickyCta" data-cat="${esc(catObj.id)}">Chat Now &rarr;</a>
+    </div>
+
     ${renderFooter()}
 
     <script>
@@ -945,6 +971,30 @@ ${schemaJson}
             btn.addEventListener('click', function(){
                 actions.style.display = 'none';
                 msg.style.display = 'inline-flex';
+            });
+        }
+        var inlineForm = document.getElementById('guideInlineForm');
+        var inlineInput = document.getElementById('guideInlineInput');
+        if (inlineForm) {
+            inlineForm.addEventListener('submit', function(e){
+                e.preventDefault();
+                var cat = inlineForm.getAttribute('data-cat') || '';
+                var defTopic = inlineForm.getAttribute('data-default-topic') || '';
+                var typed = inlineInput ? inlineInput.value.trim() : '';
+                var query = typed ? (defTopic ? defTopic + ' — ' + typed : typed) : defTopic;
+                if (window.AnswerDeskAnalytics && typeof window.AnswerDeskAnalytics.track === 'function') {
+                    window.AnswerDeskAnalytics.track('cta_click', { cta_id: 'guide_inline_chat', cta_label: 'Guide Inline Ask Expert', category: cat });
+                }
+                window.location.href = '/support?q=' + encodeURIComponent(query);
+            });
+        }
+        var stickyCta = document.getElementById('guideStickyCta');
+        if (stickyCta) {
+            stickyCta.addEventListener('click', function(){
+                var cat = stickyCta.getAttribute('data-cat') || '';
+                if (window.AnswerDeskAnalytics && typeof window.AnswerDeskAnalytics.track === 'function') {
+                    window.AnswerDeskAnalytics.track('cta_click', { cta_id: 'guide_sticky_mobile', cta_label: 'Guide Sticky Mobile Chat', category: cat });
+                }
             });
         }
     })();
