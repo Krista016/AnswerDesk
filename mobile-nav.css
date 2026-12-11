@@ -517,12 +517,8 @@ body {
 }
 
 @media (max-width: 1080px) {
-    body.has-cookie-banner {
-        padding-bottom: var(--cookie-banner-offset, 140px);
-    }
-
     body.has-cookie-banner .floating-chat-btn {
-        bottom: var(--cookie-banner-offset, 150px) !important;
+        transform: translateY(calc(-1 * var(--cookie-banner-offset, 110px))) !important;
     }
 
     body.has-cookie-banner .floating-chat-panel {

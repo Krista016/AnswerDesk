@@ -19,11 +19,11 @@ const path = require('path');
 const vm = require('vm');
 
 const SITE_ORIGIN = (process.env.SITE_ORIGIN || 'https://answerdesk.online').replace(/\/+$/, '');
-const LAST_MOD = '2026-11-21';
-const DISPLAY_DATE = 'November 2026';
+const LAST_MOD = '2026-12-11';
+const DISPLAY_DATE = 'December 2026';
 const INDEXNOW_KEY = 'a7d94f2b8e1c4a6d9b3f5e2c8a1d7f4e';
-const CSS_VER = '20261121_v8';
-const JS_VER = '20261127_v5';
+const CSS_VER = '20261211_v1';
+const JS_VER = '20261211_v1';
 
 const CATEGORIES = [
     {
@@ -610,7 +610,7 @@ function renderHeader(subText) {
             <nav class="header-nav">
                 <a href="/" class="nav-link">Home</a>
                 <a href="/support" class="nav-link">Support</a>
-                <a href="/articles" class="nav-link">All 704 Guides</a>
+                <a href="/articles" class="nav-link">All 710 Guides</a>
                 <a href="/about" class="nav-link">About Us</a>
                 <a href="/contact" class="nav-link">Contact</a>
             </nav>
@@ -827,9 +827,9 @@ function renderGuidePage(article, relatedGuides) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/index.css?v=20261121_v14">
+    <link rel="stylesheet" href="/index.css?v=${CSS_VER}">
     <link rel="stylesheet" href="/articles.css?v=${CSS_VER}">
-    <link rel="stylesheet" href="/mobile-nav.css?v=20261121_v3">
+    <link rel="stylesheet" href="/mobile-nav.css?v=${CSS_VER}">
     <meta name="theme-color" content="#123e35">
 
     <meta property="og:type" content="article">
@@ -859,7 +859,7 @@ ${schemaJson}
             <nav class="guide-breadcrumb" aria-label="Breadcrumb">
                 <a href="/">Home</a>
                 <span aria-hidden="true">&rsaquo;</span>
-                <a href="/articles">All 704 Guides</a>
+                <a href="/articles">All 710 Guides</a>
                 <span aria-hidden="true">&rsaquo;</span>
                 <a href="${esc(catHubPath)}">${esc(catObj.label)}</a>
                 ${article.subCategory ? `<span aria-hidden="true">&rsaquo;</span><span class="crumb-current">${esc(article.subCategory)}</span>` : ''}
@@ -949,8 +949,9 @@ ${schemaJson}
         }
     })();
     </script>
-    <script src="/cookie-banner.js?v=${JS_VER}"></script>
-    <script src="/mobile-nav.js?v=${JS_VER}"></script>
+    <script src="/cookie-banner.js?v=${JS_VER}" defer></script>
+    <script src="/mobile-nav.js?v=${JS_VER}" defer></script>
+    <script src="/analytics.js?v=${JS_VER}" defer></script>
 </body>
 </html>
 `;
@@ -1042,9 +1043,9 @@ function renderCategoryHubPage(catObj, catArticles, allCounts) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/index.css?v=20261121_v14">
+    <link rel="stylesheet" href="/index.css?v=${CSS_VER}">
     <link rel="stylesheet" href="/articles.css?v=${CSS_VER}">
-    <link rel="stylesheet" href="/mobile-nav.css?v=20261121_v3">
+    <link rel="stylesheet" href="/mobile-nav.css?v=${CSS_VER}">
     <meta name="theme-color" content="#123e35">
 
     <meta property="og:type" content="website">
@@ -1078,7 +1079,7 @@ ${schemaJson}
             <nav class="guide-breadcrumb" aria-label="Breadcrumb">
                 <a href="/">Home</a>
                 <span aria-hidden="true">&rsaquo;</span>
-                <a href="/articles">All 704 Guides</a>
+                <a href="/articles">All 710 Guides</a>
                 <span aria-hidden="true">&rsaquo;</span>
                 <span class="crumb-current">${esc(catObj.label)}</span>
             </nav>
@@ -1093,8 +1094,9 @@ ${schemaJson}
 
     ${renderFooter()}
 
-    <script src="/cookie-banner.js?v=${JS_VER}"></script>
-    <script src="/mobile-nav.js?v=${JS_VER}"></script>
+    <script src="/cookie-banner.js?v=${JS_VER}" defer></script>
+    <script src="/mobile-nav.js?v=${JS_VER}" defer></script>
+    <script src="/analytics.js?v=${JS_VER}" defer></script>
 </body>
 </html>
 `;
@@ -1136,19 +1138,21 @@ function writeSitemap(articles) {
 
 // Generate llms.txt & llms-full.txt using clean standalone /guides/<slug> URLs
 function writeLlmsFiles(articles, counts) {
+    const totalCount = articles.length;
+    const totalUrls = 9 + CATEGORIES.length + articles.length;
     const llmsLines = [
         '# AnswerDesk — Technical Troubleshooting & Expert Q&A Knowledge Base',
         '',
-        '> AnswerDesk is an independent 24/7 technical troubleshooting knowledge base and expert consultation platform offering 704 verified, step-by-step problem resolution guides across Microsoft Windows, Apple (iPhone, Mac, iPad, Watch, iCloud), PayPal, Amazon, Antivirus suites, Windows Defender, appliances, automotive OBD-II, printers, Wi-Fi networking, and more.',
+        `> AnswerDesk is an independent 24/7 technical troubleshooting knowledge base and expert consultation platform offering ${totalCount} verified, step-by-step problem resolution guides across Microsoft Windows, Apple (iPhone, Mac, iPad, Watch, iCloud), PayPal, Amazon, Antivirus suites, Windows Defender, appliances, automotive OBD-II, printers, Wi-Fi networking, and more.`,
         '',
         '## Core Pages',
         `- [Home](${SITE_ORIGIN}/)`,
-        `- [All 704 Troubleshooting Guides Hub](${SITE_ORIGIN}/articles)`,
+        `- [All ${totalCount} Troubleshooting Guides Hub](${SITE_ORIGIN}/articles)`,
         `- [Live 24/7 Expert Support Chat](${SITE_ORIGIN}/support)`,
         `- [Frequently Asked Questions](${SITE_ORIGIN}/faq)`,
         `- [Expert Vetting & Verification Standards](${SITE_ORIGIN}/expert-verification)`,
-        `- [Full Plain-Markdown Q&A Corpus (704 Guides)](${SITE_ORIGIN}/llms-full.txt)`,
-        `- [XML Sitemap (729 URLs)](${SITE_ORIGIN}/sitemap.xml)`,
+        `- [Full Plain-Markdown Q&A Corpus (${totalCount} Guides)](${SITE_ORIGIN}/llms-full.txt)`,
+        `- [XML Sitemap (${totalUrls} URLs)](${SITE_ORIGIN}/sitemap.xml)`,
         '',
         '## Static Category Hubs (All Guides Crawlable in Plain HTML)',
         ...CATEGORIES.map(c => `- [${c.label} (${counts[c.id] || 0} guides)](${SITE_ORIGIN}/guides/category/${c.id}): ${c.shortDesc}`),
@@ -1157,7 +1161,7 @@ function writeLlmsFiles(articles, counts) {
     fs.writeFileSync(path.join(__dirname, 'llms.txt'), llmsLines.join('\n'), 'utf8');
 
     const fullLines = [
-        '# AnswerDesk Complete Troubleshooting Corpus (704 Verified Guides)',
+        `# AnswerDesk Complete Troubleshooting Corpus (${totalCount} Verified Guides)`,
         '',
         `Source: ${SITE_ORIGIN}/articles`,
         `Last Updated: ${LAST_MOD}`,

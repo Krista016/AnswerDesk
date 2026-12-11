@@ -1,9 +1,9 @@
-# AnswerDesk Complete Troubleshooting Corpus (704 Verified Guides)
+# AnswerDesk Complete Troubleshooting Corpus (710 Verified Guides)
 
 Source: https://answerdesk.online/articles
-Last Updated: 2026-11-21
+Last Updated: 2026-12-11
 
-## Microsoft & Windows (128 Guides)
+## Microsoft & Windows (132 Guides)
 Category Hub: https://answerdesk.online/guides/category/windows
 
 ### Windows 11/10 Update Error 0x80070002: Missing File & Cache Reset Protocol
@@ -628,7 +628,27 @@ Category Hub: https://answerdesk.online/guides/category/windows
 - Sub-Topic: Microsoft Account, Authenticator, Microsoft Store, Surface, Edge & Xbox
 - Answer: Phone Link drops sync when Bluetooth pairing breaks or background restrictions pause the mobile companion app. On Android, disable battery optimization for Link to Windows; on iPhone, go to Settings > Bluetooth > [Your PC] (i) and enable Share System Notifications, Show Notifications, and Sync Contacts. Then repair Phone Link in Windows Settings > Apps > Installed apps.
 
-## Apple, Mac, iPhone & Watch (128 Guides)
+### BitLocker recovery key missing from Microsoft account: where else to find your 48-digit key & recovery options
+- URL: https://answerdesk.online/guides/bitlocker-recovery-key-missing-from-microsoft-account
+- Sub-Topic: Windows 11 & Windows 10
+- Answer: If your 48-digit BitLocker recovery key is not visible at account.microsoft.com/devices/recoverykey, check every Microsoft Account, school/work Entra ID portal (myaccount.microsoft.com), USB flash drive, or printed sheet created when the PC was first set up. Match the 8-character Key ID displayed on the blue BitLocker screen to confirm you are checking the right account. If a Windows or BIOS update triggered the prompt, rolling back Secure Boot / TPM settings in BIOS sometimes bypasses the loop.
+
+### How do I fix Outlook Send/Receive errors 0x80042108 and 0x80042109 (Cannot connect to incoming or outgoing mail server)?
+- URL: https://answerdesk.online/guides/outlook-send-receive-error-0x80042108-and-0x80042109
+- Sub-Topic: Microsoft Outlook
+- Answer: Outlook error 0x80042108 (incoming POP3/IMAP) and 0x80042109 (outgoing SMTP) mean Outlook cannot reach your mail server on the configured port or SSL/TLS protocol. Disconnect any VPN, verify your mail provider's exact IMAP (993 SSL) and SMTP (465 SSL or 587 STARTTLS) ports, enable 'My outgoing server (SMTP) requires authentication,' and if your ISP or antivirus SSL scanner blocks mail ports, temporarily pause Email Shield inspection and retry.
+
+### How do I fix Windows 11/10 Update error 0x800f0922 (VPN block, .NET Framework, or System Reserved partition full)?
+- URL: https://answerdesk.online/guides/windows-update-error-0x800f0922-cannot-connect-vpn-partition
+- Sub-Topic: Windows 11 & Windows 10
+- Answer: Windows Update error 0x800f0922 means the installer could not reach Microsoft update servers (often due to a VPN or proxy) OR the hidden System Reserved / EFI partition lacks enough free space to write boot files. Disconnect VPNs, enable .NET Framework 3.5/4.8 in Windows Features, run DISM and SFC, and clear outdated font files from the EFI System Partition if it is under 15 MB free.
+
+### How do I fix Windows Update error 0x80070422 ('The service cannot be started, either because it is disabled')?
+- URL: https://answerdesk.online/guides/windows-update-error-0x80070422-service-disabled
+- Sub-Topic: Windows 11 & Windows 10
+- Answer: Error 0x80070422 literally means a required Windows service (Windows Update wuauserv, Background Intelligent Transfer Service BITS, or Cryptographic Services) is set to Disabled. Open services.msc, switch Windows Update to Manual (Trigger Start) or Automatic, start the service, and verify Group Policy or PC optimization scripts are not re-disabling it on reboot.
+
+## Apple, Mac, iPhone & Watch (129 Guides)
 Category Hub: https://answerdesk.online/guides/category/apple
 
 ### MacBook Pro/Air Flashing Question Mark Folder on Startup Fix
@@ -1253,7 +1273,12 @@ Category Hub: https://answerdesk.online/guides/category/apple
 - Sub-Topic: Apple Account / Apple ID, iCloud, Apple Pay, Apple Cash & App Store Billing
 - Answer: Family members must explicitly switch onto the shared storage plan after joining. On the family member's iPhone, verify they are signed into the invited Apple Account under Settings > [Your Name] > Family, tap Subscriptions > iCloud+, and tap Use Family Storage (if they previously paid for an individual plan, Apple prorates and switches them over).
 
-## PayPal & Digital Payments (80 Guides)
+### How do I unlock my Apple ID when it says 'Locked for Security Reasons' or 'Disabled in App Store and iTunes'?
+- URL: https://answerdesk.online/guides/apple-id-locked-for-security-reasons-disabled-in-app-store
+- Sub-Topic: Apple Account / Apple ID, iCloud, Apple Pay, Apple Cash & App Store Billing
+- Answer: If your Apple Account displays 'This Apple ID has been locked for security reasons,' reset your password directly at iforgot.apple.com or through Settings > [Your Name] > Sign-In & Security on a trusted iPhone, iPad, or Mac. If it says 'Your account has been disabled in the App Store and iTunes,' it is usually caused by an unpaid App Store balance, a disputed payment, or a billing fraud flag—contact Apple Media Services Support through support.apple.com to clear the billing hold.
+
+## PayPal & Digital Payments (81 Guides)
 Category Hub: https://answerdesk.online/guides/category/paypal
 
 ### Why is my PayPal account temporarily limited and how do I remove the limitation fast?
@@ -1655,6 +1680,11 @@ Category Hub: https://answerdesk.online/guides/category/paypal
 - URL: https://answerdesk.online/guides/a-real-human-at-paypal-customer-support-instead-of-the-automated-assista
 - Sub-Topic: Pay in 4, PayPal Credit, Crypto, Venmo Sync, 1099-K Taxes & Login/2FA Lockouts
 - Answer: Log into paypal.com, click Help > Contact Us > Message Us, type "Speak to an agent" twice when prompted by the bot to enter the live human messaging queue, OR click Call Us to generate your 6-digit one-time passcode (1-888-221-1161 in the US) and say "Representative" at the voice prompt.
+
+### How do I fix PayPal error 'We can't send your payment right now' or automated security decline?
+- URL: https://answerdesk.online/guides/paypal-error-we-cant-send-your-payment-right-now-fix
+- Sub-Topic: Transfers, Withdrawals, Linked Bank/Card Declines & Negative Balances
+- Answer: PayPal's 'We can't send your payment right now' message is triggered by automated fraud/risk filters—not always a card problem. Disable any VPN or proxy, verify your browser accepts cookies without aggressive blockers, confirm your card's 3-digit CVV and exact billing address in PayPal Wallet, check Resolution Center for open security tasks, or wait 24–48 hours before retrying rather than repeating failed attempts (which extends the risk lock).
 
 ## Amazon, Prime & Devices (80 Guides)
 Category Hub: https://answerdesk.online/guides/category/amazon

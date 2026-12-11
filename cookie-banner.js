@@ -30,11 +30,11 @@
 
         function updateBannerOffset() {
             if (banner.style.display === 'none') return;
-            const h = banner.offsetHeight || 120;
-            document.documentElement.style.setProperty('--cookie-banner-offset', (h + 24) + 'px');
+            const h = banner.offsetHeight || 96;
+            document.documentElement.style.setProperty('--cookie-banner-offset', (h + 16) + 'px');
         }
 
-        requestAnimationFrame(updateBannerOffset);
+        updateBannerOffset();
         window.addEventListener('resize', updateBannerOffset);
 
         function dismissBanner(choice) {

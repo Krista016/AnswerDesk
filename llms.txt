@@ -1,20 +1,20 @@
 # AnswerDesk — Technical Troubleshooting & Expert Q&A Knowledge Base
 
-> AnswerDesk is an independent 24/7 technical troubleshooting knowledge base and expert consultation platform offering 704 verified, step-by-step problem resolution guides across Microsoft Windows, Apple (iPhone, Mac, iPad, Watch, iCloud), PayPal, Amazon, Antivirus suites, Windows Defender, appliances, automotive OBD-II, printers, Wi-Fi networking, and more.
+> AnswerDesk is an independent 24/7 technical troubleshooting knowledge base and expert consultation platform offering 710 verified, step-by-step problem resolution guides across Microsoft Windows, Apple (iPhone, Mac, iPad, Watch, iCloud), PayPal, Amazon, Antivirus suites, Windows Defender, appliances, automotive OBD-II, printers, Wi-Fi networking, and more.
 
 ## Core Pages
 - [Home](https://answerdesk.online/)
-- [All 704 Troubleshooting Guides Hub](https://answerdesk.online/articles)
+- [All 710 Troubleshooting Guides Hub](https://answerdesk.online/articles)
 - [Live 24/7 Expert Support Chat](https://answerdesk.online/support)
 - [Frequently Asked Questions](https://answerdesk.online/faq)
 - [Expert Vetting & Verification Standards](https://answerdesk.online/expert-verification)
-- [Full Plain-Markdown Q&A Corpus (704 Guides)](https://answerdesk.online/llms-full.txt)
-- [XML Sitemap (729 URLs)](https://answerdesk.online/sitemap.xml)
+- [Full Plain-Markdown Q&A Corpus (710 Guides)](https://answerdesk.online/llms-full.txt)
+- [XML Sitemap (735 URLs)](https://answerdesk.online/sitemap.xml)
 
 ## Static Category Hubs (All Guides Crawlable in Plain HTML)
-- [Microsoft & Windows (128 guides)](https://answerdesk.online/guides/category/windows): Windows 11/10 updates, BSOD stop codes, BitLocker, Microsoft 365, Outlook, Teams, OneDrive, and Surface/Xbox troubleshooting.
-- [Apple, Mac, iPhone & Watch (128 guides)](https://answerdesk.online/guides/category/apple): iPhone & iOS restore errors, macOS boot & kernel fixes, MacBook battery/display, Apple Watch pairing, iCloud, AirPods, and Apple ID recovery.
-- [PayPal & Digital Payments (80 guides)](https://answerdesk.online/guides/category/paypal): PayPal 21-day & 180-day holds, account limitations, Pay in 4 declines, unauthorized dispute protection, linked card/bank errors, and scam prevention.
+- [Microsoft & Windows (132 guides)](https://answerdesk.online/guides/category/windows): Windows 11/10 updates, BSOD stop codes, BitLocker, Microsoft 365, Outlook, Teams, OneDrive, and Surface/Xbox troubleshooting.
+- [Apple, Mac, iPhone & Watch (129 guides)](https://answerdesk.online/guides/category/apple): iPhone & iOS restore errors, macOS boot & kernel fixes, MacBook battery/display, Apple Watch pairing, iCloud, AirPods, and Apple ID recovery.
+- [PayPal & Digital Payments (81 guides)](https://answerdesk.online/guides/category/paypal): PayPal 21-day & 180-day holds, account limitations, Pay in 4 declines, unauthorized dispute protection, linked card/bank errors, and scam prevention.
 - [Amazon, Prime & Devices (80 guides)](https://answerdesk.online/guides/category/amazon): Amazon order & refund issues, locked accounts, Prime Video error codes, Fire TV Stick, Kindle, Echo/Alexa Wi-Fi, and Ring/Blink troubleshooting.
 - [Antivirus & Security Suites (75 guides)](https://answerdesk.online/guides/category/antivirus): Norton 360, McAfee, Bitdefender, Malwarebytes, Avast, AVG, Kaspersky, and ESET install errors, removal tools, VPN fixes, and billing cancellation.
 - [Windows Defender (75 guides)](https://answerdesk.online/guides/category/defender): Microsoft Defender Antivirus error codes, WinDefend service repair, Firewall rules, SmartScreen, Core Isolation, MsMpEng.exe high CPU, and Offline Scan.

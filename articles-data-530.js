@@ -11664,6 +11664,138 @@ const ARTICLES_DATA_530 = [
       "Confirm resolution or escalate to a verified expert"
     ],
     "content": "<div class=\"ai-direct-answer\" itemscope itemtype=\"https://schema.org/Answer\">\n    <div class=\"ai-answer-badge\">&#9889; Quick Expert Answer &bull; Windows Defender Firewall, Offline Scan, High CPU (MsMpEng.exe) &amp; Cross-Device Microsoft Defender</div>\n    <p itemprop=\"text\">Windows Security shows a yellow warning under <strong>Account protection</strong> if you intentionally use an offline <strong>Local Account</strong> instead of a Microsoft Account. You do not have to switch to a Microsoft Account—simply open <strong>Windows Security &gt; Account protection</strong> and click <strong>Dismiss</strong> under the Microsoft Account prompt so the tray icon returns to a clean green checkmark.</p>\n</div>\n\n<h4>Step-by-Step Diagnostic &amp; Resolution Protocol</h4>\n\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 1</div>\n    <div class=\"kb-step-title\">Root Cause &amp; Initial Verification</div>\n    <p>Windows Security shows a yellow warning under <strong>Account protection</strong> if you intentionally use an offline <strong>Local Account</strong> instead of a Microsoft Account.</p>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 2</div>\n    <div class=\"kb-step-title\">Primary Resolution Procedure</div>\n    <p>You do not have to switch to a Microsoft Account—simply open <strong>Windows Security &gt; Account protection</strong> and click <strong>Dismiss</strong> under the Microsoft Account prompt so the tray icon returns to a clean green checkmark.</p>\n</div>\n\n<div class=\"kb-warning-box\">\n    <strong>&#9888;&#65039; Expert Safety &amp; Verification Note:</strong> Security Advisory: Never disable Real-Time Protection, Tamper Protection, or exclude C:\\ permanently. Before clearing TPM or changing BitLocker/Core Isolation settings, verify your 48-digit BitLocker Recovery Key is saved at account.microsoft.com/devices/recoverykey.\n</div>"
+  },
+  {
+    "id": "apple-id-locked-for-security-reasons-disabled-in-app-store",
+    "title": "How do I unlock my Apple ID when it says 'Locked for Security Reasons' or 'Disabled in App Store and iTunes'?",
+    "question": "How do I unlock my Apple ID when it says 'Locked for Security Reasons' or 'Disabled in App Store and iTunes'?",
+    "directAnswer": "If your Apple Account displays 'This Apple ID has been locked for security reasons,' reset your password directly at iforgot.apple.com or through Settings > [Your Name] > Sign-In & Security on a trusted iPhone, iPad, or Mac. If it says 'Your account has been disabled in the App Store and iTunes,' it is usually caused by an unpaid App Store balance, a disputed payment, or a billing fraud flag—contact Apple Media Services Support through support.apple.com to clear the billing hold.",
+    "category": "apple",
+    "categoryLabel": "Apple, Mac, iPhone & Watch",
+    "subCategory": "Apple Account / Apple ID, iCloud, Apple Pay, Apple Cash & App Store Billing",
+    "readTime": "5 min read",
+    "author": {
+      "name": "Sarah Thompson",
+      "role": "Senior iOS, iCloud & Apple Ecosystem Engineer",
+      "img": "assets/expert-14.png"
+    },
+    "snippet": "Unlock an Apple Account flagged for security reasons via iforgot.apple.com or resolve an App Store & iTunes billing hold without losing purchases.",
+    "checklist": [
+      "Distinguish between a security password lock vs. an App Store billing disablement",
+      "Reset password on a trusted iOS/macOS device or at iforgot.apple.com",
+      "Resolve unpaid invoices or expired cards in Media & Purchases"
+    ],
+    "content": "<div class=\"ai-direct-answer\" itemscope itemtype=\"https://schema.org/Answer\">\n    <div class=\"ai-answer-badge\">&#9889; Quick Expert Answer &bull; Apple Account &amp; App Store Recovery</div>\n    <p itemprop=\"text\">If your Apple Account displays <strong>\"This Apple ID has been locked for security reasons\"</strong>, unlock it immediately by verifying your identity and resetting your password at <code class=\"kb-inline-code\">iforgot.apple.com</code> or on a trusted iPhone under <strong>Settings &gt; [Your Name] &gt; Sign-In &amp; Security &gt; Change Password</strong>. If the prompt instead reads <strong>\"Your account has been disabled in the App Store and iTunes\"</strong>, password resets alone will not lift it because the restriction is tied to Apple Media Services billing or fraud checks.</p>\n</div>\n\n<h4>Step-by-Step Diagnostic &amp; Resolution Protocol</h4>\n\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 1</div>\n    <div class=\"kb-step-title\">Unlock Security Lock via Trusted Device or iforgot.apple.com</div>\n    <p>Visit <code class=\"kb-inline-code\">iforgot.apple.com</code> in Safari or Chrome, enter your Apple Account email or phone number, and complete trusted phone number verification. Wait until the unlock confirmation finishes before attempting new sign-ins so repeated failed attempts do not extend the cooldown.</p>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 2</div>\n    <div class=\"kb-step-title\">Check Unpaid Balances for App Store Disablement</div>\n    <p>Open <strong>Settings &gt; [Your Name] &gt; Payment &amp; Shipping</strong> and <strong>Media &amp; Purchases &gt; View Account &gt; Purchase History</strong>. Update any declined card or settle pending unpaid orders that triggered an automatic Media Services lock.</p>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 3</div>\n    <div class=\"kb-step-title\">Request Manual Re-Activation for Persistent Billing Flags</div>\n    <p>If your card is valid and no unpaid order shows, open <code class=\"kb-inline-code\">getsupport.apple.com</code> &gt; <strong>Billing &amp; Subscriptions</strong> &gt; <strong>Your account has been disabled in the App Store and iTunes</strong> to request manual reactivation with your Apple Account email.</p>\n</div>\n\n<div class=\"kb-warning-box\">\n    <strong>&#9888;&#65039; Anti-Phishing Advisory:</strong> Never click \"Your Apple ID is locked\" links inside unsolicited SMS texts or emails. Always navigate manually by typing <code class=\"kb-inline-code\">iforgot.apple.com</code> or <code class=\"kb-inline-code\">appleid.apple.com</code> into your browser.\n</div>"
+  },
+  {
+    "id": "bitlocker-recovery-key-missing-from-microsoft-account",
+    "title": "BitLocker recovery key missing from Microsoft account: where else to find your 48-digit key & recovery options",
+    "question": "BitLocker recovery key missing from Microsoft account: where else to find your 48-digit key & recovery options",
+    "directAnswer": "If your 48-digit BitLocker recovery key is not visible at account.microsoft.com/devices/recoverykey, check every Microsoft Account, school/work Entra ID portal (myaccount.microsoft.com), USB flash drive, or printed sheet created when the PC was first set up. Match the 8-character Key ID displayed on the blue BitLocker screen to confirm you are checking the right account. If a Windows or BIOS update triggered the prompt, rolling back Secure Boot / TPM settings in BIOS sometimes bypasses the loop.",
+    "category": "windows",
+    "categoryLabel": "Microsoft & Windows",
+    "subCategory": "Windows 11 & Windows 10",
+    "readTime": "5 min read",
+    "author": {
+      "name": "Kevin Stewart",
+      "role": "Windows OS & Hardware Diagnostics Lead",
+      "img": "assets/expert-29.png"
+    },
+    "snippet": "Locate a missing 48-digit BitLocker recovery key across alternate Microsoft accounts, work/school Entra ID portals, USB backups, or BIOS TPM rollback.",
+    "checklist": [
+      "Verify the 8-character Key ID shown on the blue BitLocker recovery screen",
+      "Check alternate personal Microsoft accounts and myaccount.microsoft.com (work/school)",
+      "Inspect USB drives for BitLocker Recovery Key*.txt and check BIOS TPM/Secure Boot state"
+    ],
+    "content": "<div class=\"ai-direct-answer\" itemscope itemtype=\"https://schema.org/Answer\">\n    <div class=\"ai-answer-badge\">&#9889; Quick Expert Answer &bull; Windows 11 &amp; BitLocker Recovery</div>\n    <p itemprop=\"text\">When <code class=\"kb-inline-code\">account.microsoft.com/devices/recoverykey</code> shows no BitLocker key, Windows Device Encryption was usually initialized under a different Microsoft Account (for example, whoever set up the laptop originally or an IT work/school profile). Match the first <strong>8 characters of the Key ID</strong> shown on your blue BitLocker screen against alternate Microsoft Accounts, <code class=\"kb-inline-code\">myaccount.microsoft.com</code> (Work/School Devices), any saved <code class=\"kb-inline-code\">.txt</code> files on USB drives, or OneDrive.</p>\n</div>\n\n<h4>Step-by-Step Diagnostic &amp; Resolution Protocol</h4>\n\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 1</div>\n    <div class=\"kb-step-title\">Search Alternate Microsoft &amp; Work/School Portals</div>\n    <p>Sign in with any secondary Microsoft email addresses (including family members or prior PC owners) at <code class=\"kb-inline-code\">account.microsoft.com/devices/recoverykey</code>. If the PC ever connected to a work or school account, check <code class=\"kb-inline-code\">myaccount.microsoft.com</code> &gt; <strong>Devices</strong> &gt; <strong>View BitLocker Keys</strong>, or ask your IT administrator.</p>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 2</div>\n    <div class=\"kb-step-title\">Inspect Local Backups &amp; Check Connected Drives</div>\n    <p>Search another PC for any USB thumb drive containing a file named <code class=\"kb-inline-code\">BitLocker Recovery Key [GUID].txt</code>, and disconnect any external USB drives or SD cards from the locked PC before rebooting.</p>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 3</div>\n    <div class=\"kb-step-title\">Verify BIOS TPM &amp; Secure Boot After Firmware Updates</div>\n    <p>If the prompt started right after a BIOS/UEFI update or CMOS reset, enter BIOS Setup and confirm <strong>TPM 2.0 (fTPM / PTT)</strong> and <strong>Secure Boot</strong> match their previous enabled state—never click <em>Clear TPM</em> while the drive is locked.</p><div class=\"kb-code-box\">manage-bde -protectors -get C:</div>\n</div>\n\n<div class=\"kb-warning-box\">\n    <strong>&#9888;&#65039; Critical Data Warning:</strong> Do <strong>not</strong> clear the TPM module or format the partition unless you intend to erase all data—without the 48-digit key or original TPM state, AES-encrypted BitLocker volumes cannot be decrypted.\n</div>"
+  },
+  {
+    "id": "outlook-send-receive-error-0x80042108-and-0x80042109",
+    "title": "How do I fix Outlook Send/Receive errors 0x80042108 and 0x80042109 (Cannot connect to incoming or outgoing mail server)?",
+    "question": "How do I fix Outlook Send/Receive errors 0x80042108 and 0x80042109 (Cannot connect to incoming or outgoing mail server)?",
+    "directAnswer": "Outlook error 0x80042108 (incoming POP3/IMAP) and 0x80042109 (outgoing SMTP) mean Outlook cannot reach your mail server on the configured port or SSL/TLS protocol. Disconnect any VPN, verify your mail provider's exact IMAP (993 SSL) and SMTP (465 SSL or 587 STARTTLS) ports, enable 'My outgoing server (SMTP) requires authentication,' and if your ISP or antivirus SSL scanner blocks mail ports, temporarily pause Email Shield inspection and retry.",
+    "category": "windows",
+    "categoryLabel": "Microsoft & Windows",
+    "subCategory": "Microsoft Outlook",
+    "readTime": "4 min read",
+    "author": {
+      "name": "Emily Watson",
+      "role": "Microsoft Systems & Exchange Expert",
+      "img": "assets/expert-16.png"
+    },
+    "snippet": "Resolve Outlook Send/Receive timeout errors 0x80042108 and 0x80042109 by fixing SMTP authentication, SSL/TLS ports, VPN blocks, and AV mail shields.",
+    "checklist": [
+      "Verify incoming port (IMAP 993 / POP3 995) and outgoing SMTP port (587 STARTTLS or 465 SSL/TLS)",
+      "Check 'My outgoing server (SMTP) requires authentication' in Account Settings",
+      "Disconnect VPNs, test DNS, and temporarily disable antivirus Email/SSL scanning"
+    ],
+    "content": "<div class=\"ai-direct-answer\" itemscope itemtype=\"https://schema.org/Answer\">\n    <div class=\"ai-answer-badge\">&#9889; Quick Expert Answer &bull; Microsoft Outlook Diagnostics</div>\n    <p itemprop=\"text\">Outlook errors <code class=\"kb-inline-code\">0x80042108</code> (cannot connect to incoming server) and <code class=\"kb-inline-code\">0x80042109</code> (cannot connect to outgoing SMTP server) are TCP/TLS connection failures caused by wrong port/encryption settings, disabled SMTP authentication, VPN IP blocks, or antivirus Email Shield interference. Fix your ports under <strong>Account Settings &gt; Server Settings</strong>, enable SMTP authentication, and test with VPN and AV mail scanning paused.</p>\n</div>\n\n<h4>Step-by-Step Diagnostic &amp; Resolution Protocol</h4>\n\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 1</div>\n    <div class=\"kb-step-title\">Verify Incoming &amp; Outgoing Ports + SMTP Auth</div>\n    <p>In Classic Outlook, go to <strong>File &gt; Account Settings &gt; Account Settings</strong>, double-click your email account, and click <strong>More Settings</strong> (or <strong>Repair</strong> &gt; Advanced options). Under <strong>Outgoing Server</strong>, check <strong>My outgoing server (SMTP) requires authentication</strong>. Under <strong>Advanced</strong>, confirm <strong>IMAP 993 (SSL/TLS)</strong> or <strong>POP3 995 (SSL/TLS)</strong> and <strong>SMTP 587 (STARTTLS)</strong> or <strong>465 (SSL/TLS)</strong>.</p>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 2</div>\n    <div class=\"kb-step-title\">Bypass VPN &amp; Antivirus SSL Mail Shield Conflicts</div>\n    <p>Many mail hosts block VPN IP ranges and legacy TLS inspection proxies. Disconnect any active VPN, pause your antivirus software's <em>Mail Shield / HTTPS Scanning</em> temporarily, and test a manual Send/Receive (<strong>F9</strong>).</p>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 3</div>\n    <div class=\"kb-step-title\">Verify Server Reachability &amp; Flush DNS</div>\n    <p>Open Command Prompt and flush stale DNS routes before restarting Outlook with a fresh network test.</p><div class=\"kb-code-box\">ipconfig /flushdns<br>Test-NetConnection smtp.office365.com -Port 587</div>\n</div>\n\n<div class=\"kb-warning-box\">\n    <strong>&#9888;&#65039; Modern Auth Note:</strong> If you use Gmail, Yahoo, iCloud, or Microsoft 365, basic passwords are deprecated—use OAuth2 / Microsoft Modern Authentication or an official App-Specific Password.\n</div>"
+  },
+  {
+    "id": "windows-update-error-0x800f0922-cannot-connect-vpn-partition",
+    "title": "How do I fix Windows 11/10 Update error 0x800f0922 (VPN block, .NET Framework, or System Reserved partition full)?",
+    "question": "How do I fix Windows 11/10 Update error 0x800f0922 (VPN block, .NET Framework, or System Reserved partition full)?",
+    "directAnswer": "Windows Update error 0x800f0922 means the installer could not reach Microsoft update servers (often due to a VPN or proxy) OR the hidden System Reserved / EFI partition lacks enough free space to write boot files. Disconnect VPNs, enable .NET Framework 3.5/4.8 in Windows Features, run DISM and SFC, and clear outdated font files from the EFI System Partition if it is under 15 MB free.",
+    "category": "windows",
+    "categoryLabel": "Microsoft & Windows",
+    "subCategory": "Windows 11 & Windows 10",
+    "readTime": "5 min read",
+    "author": {
+      "name": "David Miller",
+      "role": "Senior Windows & Microsoft 365 Engineer",
+      "img": "assets/expert-1.png"
+    },
+    "snippet": "Fix Windows Update error 0x800f0922 (CBS_E_INSTALLERS_FAILED) caused by VPN blocks, App Readiness disabled, or a full EFI System Reserved partition.",
+    "checklist": [
+      "Disconnect VPNs/proxies and verify App Readiness service is set to Manual",
+      "Run DISM /RestoreHealth and sfc /scannow in elevated Command Prompt",
+      "Free space in the hidden EFI System Reserved partition if BIOS/boot writes fail"
+    ],
+    "content": "<div class=\"ai-direct-answer\" itemscope itemtype=\"https://schema.org/Answer\">\n    <div class=\"ai-answer-badge\">&#9889; Quick Expert Answer &bull; Windows Update Diagnostics</div>\n    <p itemprop=\"text\">Error <code class=\"kb-inline-code\">0x800f0922</code> (<code class=\"kb-inline-code\">CBS_E_INSTALLERS_FAILED</code>) occurs when Windows Update drops at 90–98% because a VPN blocks update telemetry, the <strong>App Readiness</strong> service is disabled, .NET Framework components fail to register, or your 100 MB EFI System Partition is out of space. Disconnect VPNs, verify <code class=\"kb-inline-code\">AppReadiness</code> is enabled, repair system files with DISM/SFC, and clear unnecessary EFI font caches if needed.</p>\n</div>\n\n<h4>Step-by-Step Diagnostic &amp; Resolution Protocol</h4>\n\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 1</div>\n    <div class=\"kb-step-title\">Disable VPNs &amp; Check the App Readiness Service</div>\n    <p>Disconnect any VPN or third-party proxy. Press <code class=\"kb-inline-code\">Win + R</code>, open <code class=\"kb-inline-code\">services.msc</code>, locate <strong>App Readiness</strong>, ensure Startup Type is <strong>Manual</strong> (not Disabled), and make sure <strong>.NET Framework 3.5 &amp; 4.8</strong> are enabled inside <code class=\"kb-inline-code\">optionalfeatures.exe</code>.</p>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 2</div>\n    <div class=\"kb-step-title\">Run Image &amp; System File Integrity Repairs</div>\n    <p>Open Command Prompt as Administrator and repair the Windows Component Store before retrying the cumulative update.</p><div class=\"kb-code-box\">DISM /Online /Cleanup-Image /RestoreHealth<br>sfc /scannow</div>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 3</div>\n    <div class=\"kb-step-title\">Free Space on Full EFI / System Reserved Partition</div>\n    <p>If <code class=\"kb-inline-code\">C:\\Windows\\Logs\\CBS\\CBS.log</code> reports insufficient disk space on <code class=\"kb-inline-code\">\\Device\\HarddiskVolume1</code>, assign a temporary drive letter to the EFI partition via <code class=\"kb-inline-code\">mountvol Y: /s</code> and remove unused Asian language font files from <code class=\"kb-inline-code\">Y:\\EFI\\Microsoft\\Boot\\Fonts</code> (never touch <code class=\"kb-inline-code\">bootmgfw.efi</code> or <code class=\"kb-inline-code\">BCD</code>).</p>\n</div>\n\n<div class=\"kb-warning-box\">\n    <strong>&#9888;&#65039; Expert Safety Note:</strong> Create a System Restore point and back up your BitLocker recovery key before touching the EFI partition.\n</div>"
+  },
+  {
+    "id": "windows-update-error-0x80070422-service-disabled",
+    "title": "How do I fix Windows Update error 0x80070422 ('The service cannot be started, either because it is disabled')?",
+    "question": "How do I fix Windows Update error 0x80070422 ('The service cannot be started, either because it is disabled')?",
+    "directAnswer": "Error 0x80070422 literally means a required Windows service (Windows Update wuauserv, Background Intelligent Transfer Service BITS, or Cryptographic Services) is set to Disabled. Open services.msc, switch Windows Update to Manual (Trigger Start) or Automatic, start the service, and verify Group Policy or PC optimization scripts are not re-disabling it on reboot.",
+    "category": "windows",
+    "categoryLabel": "Microsoft & Windows",
+    "subCategory": "Windows 11 & Windows 10",
+    "readTime": "4 min read",
+    "author": {
+      "name": "David Miller",
+      "role": "Senior Windows & Microsoft 365 Engineer",
+      "img": "assets/expert-1.png"
+    },
+    "snippet": "Fix Windows Update and Microsoft Store error 0x80070422 by re-enabling wuauserv, BITS, Update Orchestrator Service, and CryptSvc.",
+    "checklist": [
+      "Open services.msc and set Windows Update (wuauserv) startup type from Disabled to Automatic",
+      "Verify BITS, CryptSvc, and UsoSvc (Update Orchestrator Service) are enabled and running",
+      "Remove any Group Policy or registry DisableAU / Start=4 lock left by bloatware scripts"
+    ],
+    "content": "<div class=\"ai-direct-answer\" itemscope itemtype=\"https://schema.org/Answer\">\n    <div class=\"ai-answer-badge\">&#9889; Quick Expert Answer &bull; Windows Services Recovery</div>\n    <p itemprop=\"text\">Error <code class=\"kb-inline-code\">0x80070422</code> occurs when Windows Update, Microsoft Store, or Windows Defender Firewall cannot start because a core service was set to <strong>Disabled</strong> (frequently by metering tools, \"debloat\" scripts, or malware). Open <code class=\"kb-inline-code\">services.msc</code> (or an elevated Command Prompt), set <code class=\"kb-inline-code\">wuauserv</code>, <code class=\"kb-inline-code\">bits</code>, <code class=\"kb-inline-code\">cryptsvc</code>, and <code class=\"kb-inline-code\">UsoSvc</code> back to <strong>Automatic</strong> or <strong>Manual</strong>, and start them.</p>\n</div>\n\n<h4>Step-by-Step Diagnostic &amp; Resolution Protocol</h4>\n\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 1</div>\n    <div class=\"kb-step-title\">Re-Enable Core Update Services in Command Prompt</div>\n    <p>Open Command Prompt as Administrator and reset the startup mode for the four update dependencies, then start them immediately.</p><div class=\"kb-code-box\">sc config wuauserv start= demand<br>sc config bits start= delayed-auto<br>sc config cryptsvc start= auto<br>sc config UsoSvc start= auto<br>net start wuauserv &amp;&amp; net start bits</div>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 2</div>\n    <div class=\"kb-step-title\">Check Microsoft Store &amp; Defender Services If Needed</div>\n    <p>If <code class=\"kb-inline-code\">0x80070422</code> happens inside Microsoft Store or Windows Defender Firewall, also ensure <strong>Microsoft Store Install Service (<code class=\"kb-inline-code\">InstallService</code>)</strong> and <strong>Windows Defender Firewall (<code class=\"kb-inline-code\">mpssvc</code>)</strong> are not Disabled in <code class=\"kb-inline-code\">services.msc</code>.</p>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 3</div>\n    <div class=\"kb-step-title\">Confirm Services Stay Active Across Reboot</div>\n    <p>Restart Windows and re-check <strong>Settings &gt; Windows Update</strong>. If <code class=\"kb-inline-code\">wuauserv</code> reverts to Disabled after rebooting, scan for scheduled optimization tasks or remnants of Windows Update Blocker utilities.</p>\n</div>\n\n<div class=\"kb-warning-box\">\n    <strong>&#9888;&#65039; Security Warning:</strong> Keep Windows Update and Defender Firewall active so critical security patches install automatically.\n</div>"
+  },
+  {
+    "id": "paypal-error-we-cant-send-your-payment-right-now-fix",
+    "title": "How do I fix PayPal error 'We can't send your payment right now' or automated security decline?",
+    "question": "How do I fix PayPal error 'We can't send your payment right now' or automated security decline?",
+    "directAnswer": "PayPal's 'We can't send your payment right now' message is triggered by automated fraud/risk filters—not always a card problem. Disable any VPN or proxy, verify your browser accepts cookies without aggressive blockers, confirm your card's 3-digit CVV and exact billing address in PayPal Wallet, check Resolution Center for open security tasks, or wait 24–48 hours before retrying rather than repeating failed attempts (which extends the risk lock).",
+    "category": "paypal",
+    "categoryLabel": "PayPal & Digital Payments",
+    "subCategory": "Transfers, Withdrawals, Linked Bank/Card Declines & Negative Balances",
+    "readTime": "5 min read",
+    "author": {
+      "name": "Victoria Price",
+      "role": "Fintech Billing & Account Recovery Expert",
+      "img": "assets/expert-34.png"
+    },
+    "snippet": "Clear PayPal's automated 'We can't send your payment right now' risk block by fixing VPN mismatches, card confirmation, and cooldown locks.",
+    "checklist": [
+      "Disable VPNs, proxies, and privacy extensions that trigger geolocation mismatches",
+      "Check PayPal Wallet card verification and Resolution Center notifications",
+      "Stop rapid retry loops and wait 24–48 hours if automated risk cooldown is active"
+    ],
+    "content": "<div class=\"ai-direct-answer\" itemscope itemtype=\"https://schema.org/Answer\">\n    <div class=\"ai-answer-badge\">&#9889; Quick Expert Answer &bull; PayPal Payment &amp; Risk Filter Troubleshooting</div>\n    <p itemprop=\"text\">The PayPal error <strong>\"We can't send your payment right now\"</strong> (or <em>\"Sorry, we weren't able to complete your payment at this time\"</em>) happens when PayPal's automated risk model flags unusual device, IP, amount, or card signals. Turn off any VPN/proxy, check <strong>Resolution Center</strong> for pending verification, confirm your funding card's billing ZIP in <strong>Wallet</strong>, and pause repeated attempts for 24 hours so the automated cooldown clears.</p>\n</div>\n\n<h4>Step-by-Step Diagnostic &amp; Resolution Protocol</h4>\n\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 1</div>\n    <div class=\"kb-step-title\">Eliminate Network &amp; Device Risk Mismatches</div>\n    <p>Log in directly at <code class=\"kb-inline-code\">paypal.com</code> on your regular home Wi-Fi or mobile data with VPNs, Tor, and privacy-spoofing browser add-ons turned off. Using a brand-new incognito browser or mismatched country IP frequently triggers automatic payment holds.</p>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 2</div>\n    <div class=\"kb-step-title\">Check Wallet Confirmation &amp; Alternate Funding Source</div>\n    <p>Open <strong>Wallet</strong> and confirm your debit/credit card billing address matches your bank statement exactly and shows no <em>Confirm Card</em> prompt. If sending from a linked bank account or PayPal balance fails, test switching funding sources or verifying whether the recipient's account has a receiving restriction.</p>\n</div>\n<div class=\"kb-step-box\">\n    <div class=\"kb-step-num\">Step 3</div>\n    <div class=\"kb-step-title\">Respect the 24–48 Hour Risk Cooldown</div>\n    <p>Every rapid failed retry lowers your session trust score and can freeze transfers for up to 72 hours. If one retry with VPN off fails, wait a full 24 hours or contact PayPal Support via the in-app <strong>Message Center</strong> to request a security filter check.</p>\n</div>\n\n<div class=\"kb-warning-box\">\n    <strong>&#9888;&#65039; Anti-Scam Warning:</strong> Never split a flagged payment into unverified \"Friends & Family\" transfers or cryptocurrency for an unknown seller if Goods & Services triggers a warning.\n</div>"
   }
 ];
 
