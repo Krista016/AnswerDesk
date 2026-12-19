@@ -9,7 +9,7 @@
 - [Frequently Asked Questions](https://answerdesk.online/faq)
 - [Expert Vetting & Verification Standards](https://answerdesk.online/expert-verification)
 - [Full Plain-Markdown Q&A Corpus (710 Guides)](https://answerdesk.online/llms-full.txt)
-- [XML Sitemap (735 URLs)](https://answerdesk.online/sitemap.xml)
+- [XML Sitemap (736 URLs)](https://answerdesk.online/sitemap.xml)
 
 ## Static Category Hubs (All Guides Crawlable in Plain HTML)
 - [Microsoft & Windows (132 guides)](https://answerdesk.online/guides/category/windows): Windows 11/10 updates, BSOD stop codes, BitLocker, Microsoft 365, Outlook, Teams, OneDrive, and Surface/Xbox troubleshooting.

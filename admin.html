@@ -481,14 +481,62 @@
 
                 <div class="card">
                     <h2>Business Profile &amp; Contact Card</h2>
-                    <p class="card-desc">Displayed dynamically on the Contact page and structured metadata.</p>
+                    <p class="card-desc">Displayed dynamically on Contact, Legal pages, and ad-compliance disclosures.</p>
                     <div class="form-group">
-                        <label for="officeAddressInput">Corporate Office Address</label>
-                        <textarea id="officeAddressInput" rows="3" placeholder="Street, City, State, Postal Code, Country"></textarea>
+                        <label for="legalEntityInput">Legal Business Entity Name</label>
+                        <input type="text" id="legalEntityInput" placeholder="e.g. AnswerDesk Technologies Pvt. Ltd.">
+                    </div>
+                    <div class="form-group">
+                        <label for="officeAddressInput">Corporate Office Address (full street/suite)</label>
+                        <textarea id="officeAddressInput" rows="3" placeholder="Suite / Building, Street, City, State, Postal Code, Country"></textarea>
                     </div>
                     <div class="form-group">
                         <label for="hoursLabelInput">Support Availability Label</label>
                         <input type="text" id="hoursLabelInput" placeholder="Available 24/7">
+                    </div>
+                    <div class="form-group">
+                        <label for="pricingSummaryInput">Transparent Pricing Disclosure</label>
+                        <input type="text" id="pricingSummaryInput" placeholder="Free initial triage • Flat consultation fee quoted upfront before billing">
+                        <div class="field-meta">Shown above the fold, in FAQ, Terms, and on /consult for Google, Meta &amp; Bing ad policy compliance.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <h2>Paid Ads Conversion Tags &amp; Domain Verification (Google, Meta, Bing, TikTok)</h2>
+                <p class="card-desc">All ad pixels automatically respect GDPR/CCPA Cookie Consent Mode v2 (denied by default until visitors click <strong>Accept All</strong>) and fire conversions on <code>Call Click</code>, <code>Chat Start</code>, and <code>2-Min Callback / Contact Submit</code>.</p>
+                <div class="email-grid">
+                    <div class="form-group">
+                        <label for="adGoogleIdInput">Google Ads Conversion ID</label>
+                        <input type="text" id="adGoogleIdInput" placeholder="e.g. AW-123456789">
+                    </div>
+                    <div class="form-group">
+                        <label for="adGoogleCallLabelInput">Google Ads Call Conversion Label</label>
+                        <input type="text" id="adGoogleCallLabelInput" placeholder="e.g. AbCdEf123456">
+                    </div>
+                    <div class="form-group">
+                        <label for="adGoogleChatLabelInput">Google Ads Chat Start Label</label>
+                        <input type="text" id="adGoogleChatLabelInput" placeholder="e.g. GhIjKl789012">
+                    </div>
+                    <div class="form-group">
+                        <label for="adGoogleCallbackLabelInput">Google Ads Callback/Form Label</label>
+                        <input type="text" id="adGoogleCallbackLabelInput" placeholder="e.g. MnOpQr345678">
+                    </div>
+                    <div class="form-group">
+                        <label for="adMetaPixelInput">Meta (Facebook/Instagram) Pixel ID</label>
+                        <input type="text" id="adMetaPixelInput" placeholder="e.g. 123456789012345">
+                    </div>
+                    <div class="form-group">
+                        <label for="adMetaVerifyInput">Meta Domain Verification Code</label>
+                        <input type="text" id="adMetaVerifyInput" placeholder="content value from facebook-domain-verification meta tag">
+                    </div>
+                    <div class="form-group">
+                        <label for="adBingUetInput">Microsoft / Bing Ads UET Tag ID</label>
+                        <input type="text" id="adBingUetInput" placeholder="e.g. 12345678">
+                    </div>
+                    <div class="form-group">
+                        <label for="adTiktokPixelInput">TikTok Pixel ID</label>
+                        <input type="text" id="adTiktokPixelInput" placeholder="e.g. C1234567890ABCDEFG">
                     </div>
                 </div>
             </div>
@@ -575,6 +623,6 @@
         </section>
     </main>
 
-    <script src="admin.js?v=20261211_v1"></script>
+    <script src="admin.js?v=20261219_v2"></script>
 </body>
 </html>

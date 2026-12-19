@@ -145,20 +145,8 @@
     const headerExpertsCount = document.getElementById('headerExpertsCount');
     const callDetailsPanel = document.getElementById('callDetailsPanel');
 
-    function getSessionExpertCount() {
-        const storageKey = 'answerdesk_session_experts';
-        try {
-            const saved = parseInt(sessionStorage.getItem(storageKey) || '', 10);
-            if (!isNaN(saved) && saved >= 28 && saved <= 58) return saved;
-        } catch (e) {}
-        const generated = Math.floor(Math.random() * 31) + 28; // 28..58 (always <= 60)
-        try { sessionStorage.setItem(storageKey, String(generated)); } catch (e) {}
-        return generated;
-    }
-
-    const sessionExpertCount = getSessionExpertCount();
     if (headerExpertsCount) {
-        headerExpertsCount.textContent = `${sessionExpertCount}+ Experts`;
+        headerExpertsCount.textContent = 'Verified Specialists';
     }
 
     // ===== Session State =====
@@ -583,7 +571,7 @@
         if (titleEl) titleEl.textContent = customTitle || `Get your ${label} issue fixed now`;
         if (nameEl) nameEl.textContent = expert.name;
         if (roleEl) roleEl.textContent = expertRole;
-        if (customersEl) customersEl.textContent = `${expert.customers.toLocaleString()} satisfied customers`;
+        if (customersEl) customersEl.textContent = 'Verified Independent Specialist • Guidance-Only';
 
         if (phoneRes.dialable) {
             if (fallbackNote) fallbackNote.style.display = 'none';
@@ -787,7 +775,6 @@
         const effectiveLabel = (cat && cat.label) || label || 'Support';
         const hasSpecificActiveRole = activeExpertTitle && activeExpertTitle !== 'Support Expert' && activeExpertTitle !== 'Verified Expert' && activeExpertTitle !== 'Support Specialist' && activeExpertTitle !== 'Verified Specialist' && activeExpertTitle !== 'Independent Support Specialist';
         const expertRole = hasSpecificActiveRole ? activeExpertTitle : (cat ? cat.expertRole : 'Independent Support Specialist');
-        const onlineExperts = Math.floor(Math.random() * 8) + 10;
 
         const allAvatars = [];
         for (let i = 1; i <= 35; i++) { allAvatars.push('assets/expert-' + i + '.png'); }
@@ -802,7 +789,7 @@
         overlay.innerHTML = `
             <div class="expert-popup-card">
                 <button class="expert-popup-close" id="expertPopupClose" aria-label="Close popup">&times;</button>
-                <div class="expert-popup-badge">${onlineExperts} ${effectiveLabel} Specialists are online now</div>
+                <div class="expert-popup-badge">Verified ${effectiveLabel} Specialists Available 24/7</div>
                 <div class="expert-popup-avatars">
                     <img src="${bgAvatars[0]}" alt="" class="popup-avatar-bg">
                     <img src="${bgAvatars[1]}" alt="" class="popup-avatar-bg">
@@ -812,10 +799,10 @@
                 </div>
                 <h3 class="expert-popup-name">${expert.name}</h3>
                 <p class="expert-popup-role">${expertRole}</p>
-                <p class="expert-popup-customers">${expert.customers.toLocaleString()} satisfied customers</p>
+                <p class="expert-popup-customers">Verified Independent Specialist &bull; Guidance-Only</p>
                 <div class="expert-popup-divider"></div>
-                <p class="expert-popup-msg">Hi, we're online right now and <br>ready to answer your question</p>
-                <p class="expert-popup-sub">Get the answer you need in minutes. <br>Cancel anytime if not satisfied</p>
+                <p class="expert-popup-msg">Hi, we're available right now and <br>ready to answer your question</p>
+                <p class="expert-popup-sub">Free triage &bull; Transparent fee quoted upfront</p>
                 <a href="${phoneRes.telUri}" class="expert-popup-cta">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18">
                         <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
@@ -1124,7 +1111,7 @@
                 </div>
                 <div class="option-pro-content">
                     <span class="option-pro-title">Call ${escapeHtmlSafe(expertTitle)}</span>
-                    <span class="option-pro-desc">Direct phone (${escapeHtmlSafe(phoneRes.display)}) &bull; $0 upfront</span>
+                    <span class="option-pro-desc">Direct phone (${escapeHtmlSafe(phoneRes.display)}) &bull; Free triage &bull; Fee quoted upfront</span>
                 </div>
                 <div class="option-pro-right">
                     <span class="badge-recommended">★ RECOMMENDED</span>

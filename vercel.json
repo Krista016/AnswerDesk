@@ -4,6 +4,7 @@
   "rewrites": [
     { "source": "/", "destination": "/home.html" },
     { "source": "/home", "destination": "/home.html" },
+    { "source": "/consult", "destination": "/consult.html" },
     { "source": "/support", "destination": "/support.html" },
     { "source": "/articles", "destination": "/articles.html" },
     { "source": "/about", "destination": "/about.html" },
@@ -38,13 +39,13 @@
       ]
     },
     {
-      "source": "/(home|support|articles|about|faq|contact|expert-verification|privacy|terms)",
+      "source": "/(home|consult|support|articles|about|faq|contact|expert-verification|privacy|terms)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" }
       ]
     },
     {
-      "source": "/(index|home|support|articles|about|faq|contact|expert-verification|privacy|terms)\\.html",
+      "source": "/(index|home|consult|support|articles|about|faq|contact|expert-verification|privacy|terms)\\.html",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" }
       ]

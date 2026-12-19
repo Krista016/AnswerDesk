@@ -3422,3 +3422,63 @@ body {
         padding: 5px 10px !important;
     }
 }
+
+/* Ad-Compliance Disclosure Bar & Real Scenarios Cards */
+.hero-compliance-bar {
+    max-width: 780px;
+    margin: 14px auto 0;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(241, 245, 249, 0.92);
+    font-size: 11.5px;
+    line-height: 1.4;
+    text-align: center;
+    backdrop-filter: blur(6px);
+}
+
+.scenario-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #ebf6f2;
+    border: 1px solid #b9dfd5;
+    color: #164e43;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.scenario-footer {
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.scenario-cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #165e54;
+    text-decoration: none;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.scenario-cta-link:hover {
+    color: #278b7d;
+    transform: translateX(2px);
+}
+
+@media (max-width: 768px) {
+    .hero-compliance-bar {
+        border-radius: 12px;
+        font-size: 11px;
+        padding: 7px 10px;
+        margin-top: 10px;
+    }
+}
+

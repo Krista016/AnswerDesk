@@ -26,6 +26,7 @@ module.exports = async function handler(req, res) {
                 email: config.email,
                 business: config.business,
                 analytics: config.analytics,
+                ads: config.ads,
                 categories: config.categories.filter(c => c.enabled !== false)
             }
         });

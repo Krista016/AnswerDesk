@@ -32,8 +32,8 @@ const NEW_GUIDE_DATES = {
     'paypal-error-we-cant-send-your-payment-right-now-fix': '2026-12-11'
 };
 const INDEXNOW_KEY = 'a7d94f2b8e1c4a6d9b3f5e2c8a1d7f4e';
-const CSS_VER = '20261219_v1';
-const JS_VER = '20261219_v1';
+const CSS_VER = '20261219_v2';
+const JS_VER = '20261219_v2';
 
 const CATEGORIES = [
     {
@@ -678,6 +678,7 @@ function renderFooter(counts, totalCount) {
                         <li><a href="/contact">Contact &amp; Escalations</a></li>
                         <li><a href="/terms">Terms of Service</a></li>
                         <li><a href="/privacy">Privacy Policy</a></li>
+                        <li><a href="#cookie-settings" data-open-cookie-settings>Cookie Settings</a></li>
                     </ul>
                 </div>
             </div>
@@ -697,8 +698,8 @@ function renderFooter(counts, totalCount) {
                         <img decoding="async" loading="lazy" src="/assets/guarantees/pay_solution.png" alt="Pay After Solution" width="40" height="40">
                     </div>
                     <div class="guarantee-text">
-                        <strong>Pay After Solution</strong>
-                        <p>No upfront retainers: billed only upon resolution</p>
+                        <strong>Transparent Upfront Pricing</strong>
+                        <p>Free triage &bull; Fee quoted before billing</p>
                     </div>
                 </div>
                 <div class="footer-guarantee-item">
@@ -725,7 +726,7 @@ function renderFooter(counts, totalCount) {
                 <div class="brand-disclaimer">
                     <p><strong>Disclaimer:</strong> AnswerDesk is an independent online consultation and support platform and is not affiliated with, authorized by, endorsed by, sponsored by, or otherwise associated with Amazon, Apple, Microsoft, Google, Gmail, Facebook (Meta), PayPal, Zelle, Venmo, Cash App, Coinbase, Norton, McAfee, Bitdefender, HP, AT&amp;T, Verizon, Geek Squad, or any bank, financial institution, or cryptocurrency exchange or platform. All product names, logos, brands, trademarks, and service marks referenced on this site are the sole property of their respective owners and do not sponsor, endorse, or maintain any association with AnswerDesk. Any use of third-party names or trademarks is strictly for informational and identification purposes only and does not imply any affiliation, authorization, or endorsement. Official brand support may also be available directly from the respective product manufacturers or service providers. For physical emergencies, please immediately call 911 or your local emergency services.</p>
                 </div>
-                <p>&copy; 2026 AnswerDesk. All rights reserved.</p>
+                <p>&copy; 2026 <span data-legal-entity>AnswerDesk</span>. All rights reserved.</p>
             </div>
         </div>
     </footer>`;
@@ -743,13 +744,13 @@ function renderGuidePage(article, relatedGuides, counts, totalCount) {
     const supportPrefillUrl = `/support?q=${encodeURIComponent(article.title)}`;
     const inlineExpertBoxHtml = `
         <div class="guide-inline-expert-box" id="guideInlineExpertBox">
-            <div class="guide-inline-badge"><span class="inline-live-dot" aria-hidden="true"></span>${esc(catObj.label)} Experts Online 24/7 &bull; Avg. 2 Min &bull; $0 Upfront</div>
+            <div class="guide-inline-badge"><span class="inline-live-dot" aria-hidden="true"></span>${esc(catObj.label)} Specialists 24/7 &bull; Avg. 2 Min &bull; Free Triage &bull; Quote Upfront</div>
             <h3 class="guide-inline-heading">Want a verified ${esc(catObj.label)} expert to walk you through this right now?</h3>
             <form class="guide-inline-form" id="guideInlineForm" data-default-topic="${esc(article.title)}" data-cat="${esc(catObj.id)}">
                 <input type="text" class="guide-inline-input" id="guideInlineInput" placeholder="Describe your exact error or step you're stuck on..." aria-label="Describe your issue">
                 <button type="submit" class="guide-inline-btn">Start Live Chat &rarr;</button>
             </form>
-            <p class="guide-inline-subnote">Your guide topic is pre-loaded automatically &mdash; pay only after your issue is solved.</p>
+            <p class="guide-inline-subnote">Your guide topic is pre-loaded automatically &mdash; free initial triage; flat consultation fee quoted upfront before billing.</p>
         </div>`;
     const aiAnswerBlockRe = /(<div class="ai-direct-answer"[\s\S]*?<p itemprop="text">[\s\S]*?<\/p>\s*<\/div>)/i;
     const enhancedBodyHtml = aiAnswerBlockRe.test(mainBodyHtml)
@@ -1014,6 +1015,7 @@ ${schemaJson}
         }
     })();
     </script>
+    <script src="/site-config.js?v=${JS_VER}" defer></script>
     <script src="/cookie-banner.js?v=${JS_VER}" defer></script>
     <script src="/mobile-nav.js?v=${JS_VER}" defer></script>
     <script src="/analytics.js?v=${JS_VER}" defer></script>
@@ -1160,6 +1162,7 @@ ${schemaJson}
 
     ${renderFooter(allCounts, countLabel)}
 
+    <script src="/site-config.js?v=${JS_VER}" defer></script>
     <script src="/cookie-banner.js?v=${JS_VER}" defer></script>
     <script src="/mobile-nav.js?v=${JS_VER}" defer></script>
     <script src="/analytics.js?v=${JS_VER}" defer></script>
@@ -1172,6 +1175,7 @@ ${schemaJson}
 function writeSitemap(articles) {
     const corePages = [
         { loc: `${SITE_ORIGIN}/`, priority: '1.0', freq: 'daily' },
+        { loc: `${SITE_ORIGIN}/consult`, priority: '0.95', freq: 'weekly' },
         { loc: `${SITE_ORIGIN}/articles`, priority: '0.95', freq: 'daily' },
         { loc: `${SITE_ORIGIN}/support`, priority: '0.9', freq: 'weekly' },
         { loc: `${SITE_ORIGIN}/faq`, priority: '0.8', freq: 'weekly' },
@@ -1298,7 +1302,7 @@ function writeRssFeed(articles) {
 // Generate llms.txt & llms-full.txt using clean standalone /guides/<slug> URLs
 function writeLlmsFiles(articles, counts) {
     const totalCount = articles.length;
-    const totalUrls = 9 + CATEGORIES.length + articles.length;
+    const totalUrls = 10 + CATEGORIES.length + articles.length;
     const llmsLines = [
         '# AnswerDesk — Technical Troubleshooting & Expert Q&A Knowledge Base',
         '',

@@ -228,6 +228,20 @@
             }
         });
 
+        // Hydrate [data-legal-entity]
+        if (cfg.business && cfg.business.legalEntityName) {
+            document.querySelectorAll('[data-legal-entity]').forEach(el => {
+                el.textContent = cfg.business.legalEntityName;
+            });
+        }
+
+        // Hydrate [data-pricing-summary]
+        if (cfg.business && cfg.business.pricingSummary) {
+            document.querySelectorAll('[data-pricing-summary]').forEach(el => {
+                el.textContent = cfg.business.pricingSummary;
+            });
+        }
+
         // Hydrate [data-contact-address]
         if (cfg.business && cfg.business.officeAddress) {
             document.querySelectorAll('[data-contact-address]').forEach(el => {
@@ -241,6 +255,18 @@
                 el.textContent = cfg.business.hoursLabel;
             });
         }
+
+        // Inject Meta domain verification tag dynamically if configured
+        const metaVerify = cfg.ads && cleanStr(cfg.ads.metaDomainVerification || '', 72);
+        if (metaVerify && /^[a-z0-9]{10,64}$/i.test(metaVerify) && !document.querySelector('meta[name="facebook-domain-verification"]')) {
+            const mv = document.createElement('meta');
+            mv.setAttribute('name', 'facebook-domain-verification');
+            mv.setAttribute('content', metaVerify);
+            document.head.appendChild(mv);
+        }
+
+        // Initialize consent-gated ad conversion tags
+        initAdTags(cfg);
 
         // Update ContactPage JSON-LD dynamically if present
         const schemaEl = document.getElementById('contactPageSchema');
@@ -297,6 +323,195 @@
             if (cachedConfig) hydratePage(cachedConfig);
         });
     }
+
+    let adTagsState = {
+        googleLoaded: false,
+        metaLoaded: false,
+        bingLoaded: false,
+        tiktokLoaded: false,
+        consentListenerBound: false
+    };
+
+    function isMarketingConsentGranted() {
+        try {
+            if (window.AnswerDeskConsent && typeof window.AnswerDeskConsent.isMarketingAllowed === 'function') {
+                return window.AnswerDeskConsent.isMarketingAllowed();
+            }
+            return localStorage.getItem('answerdesk_cookie_consent') === 'all';
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function appendExternalScript(src) {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = src;
+        document.head.appendChild(s);
+    }
+
+    function getSanitizedAds(cfg) {
+        const a = (cfg && cfg.ads && typeof cfg.ads === 'object') ? cfg.ads : {};
+        return {
+            googleAdsId: /^AW-\d{6,15}$/i.test(a.googleAdsId || '') ? String(a.googleAdsId).toUpperCase() : '',
+            googleCallLabel: /^[A-Za-z0-9_-]{4,40}$/.test(a.googleCallLabel || '') ? String(a.googleCallLabel) : '',
+            googleChatLabel: /^[A-Za-z0-9_-]{4,40}$/.test(a.googleChatLabel || '') ? String(a.googleChatLabel) : '',
+            googleCallbackLabel: /^[A-Za-z0-9_-]{4,40}$/.test(a.googleCallbackLabel || '') ? String(a.googleCallbackLabel) : '',
+            metaPixelId: /^\d{8,20}$/.test(a.metaPixelId || '') ? String(a.metaPixelId) : '',
+            bingUetId: /^\d{6,15}$/.test(a.bingUetId || '') ? String(a.bingUetId) : '',
+            tiktokPixelId: /^[A-Za-z0-9]{10,32}$/.test(a.tiktokPixelId || '') ? String(a.tiktokPixelId) : ''
+        };
+    }
+
+    function initAdTags(cfg) {
+        const ads = getSanitizedAds(cfg);
+        const hasAny = Boolean(ads.googleAdsId || ads.metaPixelId || ads.bingUetId || ads.tiktokPixelId);
+        if (!hasAny) return;
+
+        // Google Ads (Consent Mode v2 aware: respects denied default set by cookie-banner.js)
+        if (ads.googleAdsId && !adTagsState.googleLoaded) {
+            adTagsState.googleLoaded = true;
+            window.dataLayer = window.dataLayer || [];
+            if (typeof window.gtag !== 'function') {
+                window.gtag = function () { window.dataLayer.push(arguments); };
+            }
+            appendExternalScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ads.googleAdsId));
+            window.gtag('js', new Date());
+            window.gtag('config', ads.googleAdsId);
+        }
+
+        const marketingOk = isMarketingConsentGranted();
+
+        // Meta Pixel (strictly consent-gated)
+        if (ads.metaPixelId && marketingOk && !adTagsState.metaLoaded) {
+            adTagsState.metaLoaded = true;
+            if (typeof window.fbq !== 'function') {
+                const n = function () {
+                    n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+                };
+                if (!window._fbq) window._fbq = n;
+                n.push = n;
+                n.loaded = true;
+                n.version = '2.0';
+                n.queue = [];
+                window.fbq = n;
+                appendExternalScript('https://connect.facebook.net/en_US/fbevents.js');
+            }
+            window.fbq('consent', 'grant');
+            window.fbq('init', ads.metaPixelId);
+            window.fbq('track', 'PageView');
+        }
+
+        // Microsoft / Bing UET (strictly consent-gated)
+        if (ads.bingUetId && marketingOk && !adTagsState.bingLoaded) {
+            adTagsState.bingLoaded = true;
+            window.uetq = window.uetq || [];
+            window.uetq.push('consent', 'update', { ad_storage: 'granted' });
+            const uetScript = document.createElement('script');
+            uetScript.async = true;
+            uetScript.src = 'https://bat.bing.com/bat.js';
+            uetScript.onload = function () {
+                try {
+                    if (typeof window.UET === 'function') {
+                        window.uetq = new window.UET({ ti: ads.bingUetId, enableAutoSpaTracking: true, q: window.uetq });
+                        window.uetq.push('pageLoad');
+                    }
+                } catch (_) {}
+            };
+            document.head.appendChild(uetScript);
+        }
+
+        // TikTok Pixel (strictly consent-gated)
+        if (ads.tiktokPixelId && marketingOk && !adTagsState.tiktokLoaded) {
+            adTagsState.tiktokLoaded = true;
+            (function (w, d, t) {
+                w.TiktokAnalyticsObject = t;
+                const ttq = w[t] = w[t] || [];
+                ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie'];
+                ttq.setAndDefer = function (obj, m) {
+                    obj[m] = function () { obj.push([m].concat(Array.prototype.slice.call(arguments, 0))); };
+                };
+                for (let i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+                ttq.load = function (e) {
+                    ttq._i = ttq._i || {};
+                    ttq._i[e] = [];
+                    ttq._i[e]._u = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+                    ttq._t = ttq._t || {};
+                    ttq._t[e] = +new Date();
+                    appendExternalScript('https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=' + encodeURIComponent(e) + '&lib=' + t);
+                };
+                ttq.load(ads.tiktokPixelId);
+                ttq.page();
+            })(window, document, 'ttq');
+        }
+
+        if (!adTagsState.consentListenerBound) {
+            adTagsState.consentListenerBound = true;
+            window.addEventListener('answerdesk:consent-changed', function (ev) {
+                if (ev && ev.detail && ev.detail.consent === 'all' && cachedConfig) {
+                    initAdTags(cachedConfig);
+                }
+            });
+        }
+    }
+
+    function trackAdConversion(eventType, meta) {
+        const ads = getSanitizedAds(cachedConfig);
+        if (!ads.googleAdsId && !ads.metaPixelId && !ads.bingUetId && !ads.tiktokPixelId) return;
+
+        const m = (meta && typeof meta === 'object') ? meta : {};
+        const cat = cleanStr(m.category || 'general', 40) || 'general';
+        const eventId = 'ad_' + eventType + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+        const marketingOk = isMarketingConsentGranted();
+
+        // Google Ads (Consent Mode v2 handles storage gating automatically)
+        if (ads.googleAdsId && typeof window.gtag === 'function') {
+            let label = '';
+            let method = 'form';
+            if (eventType === 'call_click') { label = ads.googleCallLabel; method = 'phone'; }
+            else if (eventType === 'chat_start') { label = ads.googleChatLabel; method = 'chat'; }
+            else if (eventType === 'contact_submit') { label = ads.googleCallbackLabel; method = m.form || 'contact'; }
+            if (label) {
+                window.gtag('event', 'conversion', { send_to: ads.googleAdsId + '/' + label, transaction_id: eventId });
+            }
+            window.gtag('event', 'generate_lead', { event_category: cat, method: method });
+        }
+
+        if (!marketingOk) return;
+
+        // Meta Pixel
+        if (ads.metaPixelId && typeof window.fbq === 'function') {
+            if (eventType === 'call_click') {
+                window.fbq('track', 'Contact', { content_category: cat, content_name: 'call_click' }, { eventID: eventId });
+            } else if (eventType === 'chat_start') {
+                window.fbq('track', 'Lead', { content_category: cat, content_name: 'live_chat_start' }, { eventID: eventId });
+            } else if (eventType === 'contact_submit') {
+                window.fbq('track', 'Lead', { content_category: cat, content_name: m.form || 'contact_form' }, { eventID: eventId });
+            }
+        }
+
+        // Microsoft / Bing UET
+        if (ads.bingUetId && Array.isArray(window.uetq)) {
+            if (eventType === 'call_click') {
+                window.uetq.push('event', 'contact', { event_category: cat, event_label: 'call_click' });
+            } else if (eventType === 'chat_start' || eventType === 'contact_submit') {
+                window.uetq.push('event', 'submit_lead_form', { event_category: cat, event_label: eventType });
+            }
+        }
+
+        // TikTok Pixel
+        if (ads.tiktokPixelId && window.ttq && typeof window.ttq.track === 'function') {
+            if (eventType === 'call_click') {
+                window.ttq.track('Contact', { content_category: cat });
+            } else if (eventType === 'chat_start' || eventType === 'contact_submit') {
+                window.ttq.track('SubmitForm', { content_category: cat, description: eventType });
+            }
+        }
+    }
+
+    window.AnswerDeskAds = {
+        trackConversion: trackAdConversion
+    };
 
     window.AnswerDeskConfig = {
         ready,

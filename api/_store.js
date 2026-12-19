@@ -219,11 +219,23 @@ function getDefaultConfig() {
             }
         },
         business: {
+            legalEntityName: 'AnswerDesk',
             officeAddress: 'Barakhamba Road, Connaught Place, New Delhi, Delhi 110001, India',
-            hoursLabel: 'Available 24/7'
+            hoursLabel: 'Available 24/7',
+            pricingSummary: 'Free initial triage • Flat consultation fee quoted upfront before billing'
         },
         analytics: {
             enabled: true
+        },
+        ads: {
+            googleAdsId: '',
+            googleCallLabel: '',
+            googleChatLabel: '',
+            googleCallbackLabel: '',
+            metaPixelId: '',
+            bingUetId: '',
+            tiktokPixelId: '',
+            metaDomainVerification: ''
         },
         categories: getDefaultCategories()
     };
@@ -364,13 +376,36 @@ function sanitizeConfig(input) {
             sections
         },
         business: {
+            legalEntityName: cleanStr(rawBiz.legalEntityName, 120) || def.business.legalEntityName,
             officeAddress: cleanStr(rawBiz.officeAddress, 220) || def.business.officeAddress,
-            hoursLabel: cleanStr(rawBiz.hoursLabel, 60) || def.business.hoursLabel
+            hoursLabel: cleanStr(rawBiz.hoursLabel, 60) || def.business.hoursLabel,
+            pricingSummary: cleanStr(rawBiz.pricingSummary, 220) || def.business.pricingSummary
         },
         analytics: (() => {
             const rawAn = (src.analytics && typeof src.analytics === 'object') ? src.analytics : {};
             return {
                 enabled: rawAn.enabled !== false
+            };
+        })(),
+        ads: (() => {
+            const rawAds = (src.ads && typeof src.ads === 'object') ? src.ads : {};
+            const gId = cleanStr(rawAds.googleAdsId || '', 24);
+            const gCall = cleanStr(rawAds.googleCallLabel || '', 48);
+            const gChat = cleanStr(rawAds.googleChatLabel || '', 48);
+            const gCbk = cleanStr(rawAds.googleCallbackLabel || '', 48);
+            const mPix = cleanStr(rawAds.metaPixelId || '', 24);
+            const bUet = cleanStr(rawAds.bingUetId || '', 24);
+            const tPix = cleanStr(rawAds.tiktokPixelId || '', 36);
+            const mVer = cleanStr(rawAds.metaDomainVerification || '', 72);
+            return {
+                googleAdsId: /^AW-\d{6,15}$/i.test(gId) ? gId.toUpperCase() : '',
+                googleCallLabel: /^[A-Za-z0-9_-]{4,40}$/.test(gCall) ? gCall : '',
+                googleChatLabel: /^[A-Za-z0-9_-]{4,40}$/.test(gChat) ? gChat : '',
+                googleCallbackLabel: /^[A-Za-z0-9_-]{4,40}$/.test(gCbk) ? gCbk : '',
+                metaPixelId: /^\d{8,20}$/.test(mPix) ? mPix : '',
+                bingUetId: /^\d{6,15}$/.test(bUet) ? bUet : '',
+                tiktokPixelId: /^[A-Za-z0-9]{10,32}$/.test(tPix) ? tPix : '',
+                metaDomainVerification: /^[a-z0-9]{10,64}$/i.test(mVer) ? mVer : ''
             };
         })(),
         categories

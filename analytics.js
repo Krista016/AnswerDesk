@@ -132,6 +132,12 @@
             referrer_host: attr.referrer_host
         });
         try {
+            if ((payload.event === 'call_click' || payload.event === 'chat_start' || payload.event === 'contact_submit') &&
+                window.AnswerDeskAds && typeof window.AnswerDeskAds.trackConversion === 'function') {
+                window.AnswerDeskAds.trackConversion(payload.event, payload);
+            }
+        } catch (_) {}
+        try {
             if (navigator.sendBeacon) {
                 const blob = new Blob([body], { type: 'application/json' });
                 navigator.sendBeacon(ENDPOINT, blob);

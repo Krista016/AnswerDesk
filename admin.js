@@ -659,7 +659,7 @@
         const comp = data.compliance || {};
         const compItems = [
             ['Zero Raw Visitor IP Stored', comp.noRawIpStored],
-            ['100% First-Party (No 3rd-Party Pixels)', comp.firstPartyOnlyNoThirdPartyPixels !== false],
+            ['Consent-Gated Ad Pixels & Zero Raw IP', comp.firstPartyOnlyNoThirdPartyPixels !== false],
             ['Zero Fake 555 Phone Numbers', comp.noPlaceholder555Numbers],
             ['HTTPS Canonical Domain', comp.httpsCanonicalConfigured],
             ['Privacy & Cookie Banner Active', comp.privacyPolicyAndCookieBannerActive],
@@ -1139,8 +1139,21 @@
         $('emailSecurity').value = cfg.email.sections.security || '';
         $('emailEscalations').value = cfg.email.sections.escalations || '';
 
+        cfg.business = cfg.business || {};
+        if ($('legalEntityInput')) $('legalEntityInput').value = cfg.business.legalEntityName || '';
         $('officeAddressInput').value = cfg.business.officeAddress || '';
         $('hoursLabelInput').value = cfg.business.hoursLabel || '';
+        if ($('pricingSummaryInput')) $('pricingSummaryInput').value = cfg.business.pricingSummary || '';
+
+        cfg.ads = cfg.ads || {};
+        if ($('adGoogleIdInput')) $('adGoogleIdInput').value = cfg.ads.googleAdsId || '';
+        if ($('adGoogleCallLabelInput')) $('adGoogleCallLabelInput').value = cfg.ads.googleCallLabel || '';
+        if ($('adGoogleChatLabelInput')) $('adGoogleChatLabelInput').value = cfg.ads.googleChatLabel || '';
+        if ($('adGoogleCallbackLabelInput')) $('adGoogleCallbackLabelInput').value = cfg.ads.googleCallbackLabel || '';
+        if ($('adMetaPixelInput')) $('adMetaPixelInput').value = cfg.ads.metaPixelId || '';
+        if ($('adMetaVerifyInput')) $('adMetaVerifyInput').value = cfg.ads.metaDomainVerification || '';
+        if ($('adBingUetInput')) $('adBingUetInput').value = cfg.ads.bingUetId || '';
+        if ($('adTiktokPixelInput')) $('adTiktokPixelInput').value = cfg.ads.tiktokPixelId || '';
 
         renderSimulatorOptions();
         updateMasterPhoneUI();
@@ -1521,15 +1534,46 @@
             });
         });
 
+        $('legalEntityInput')?.addEventListener('input', (e) => {
+            state.config.business = state.config.business || {};
+            state.config.business.legalEntityName = e.target.value;
+            setDirty(true);
+            updateJsonPreview();
+        });
         $('officeAddressInput')?.addEventListener('input', (e) => {
+            state.config.business = state.config.business || {};
             state.config.business.officeAddress = e.target.value;
             setDirty(true);
             updateJsonPreview();
         });
         $('hoursLabelInput')?.addEventListener('input', (e) => {
+            state.config.business = state.config.business || {};
             state.config.business.hoursLabel = e.target.value;
             setDirty(true);
             updateJsonPreview();
+        });
+        $('pricingSummaryInput')?.addEventListener('input', (e) => {
+            state.config.business = state.config.business || {};
+            state.config.business.pricingSummary = e.target.value;
+            setDirty(true);
+            updateJsonPreview();
+        });
+        [
+            ['adGoogleIdInput', 'googleAdsId'],
+            ['adGoogleCallLabelInput', 'googleCallLabel'],
+            ['adGoogleChatLabelInput', 'googleChatLabel'],
+            ['adGoogleCallbackLabelInput', 'googleCallbackLabel'],
+            ['adMetaPixelInput', 'metaPixelId'],
+            ['adMetaVerifyInput', 'metaDomainVerification'],
+            ['adBingUetInput', 'bingUetId'],
+            ['adTiktokPixelInput', 'tiktokPixelId']
+        ].forEach(([id, field]) => {
+            $(id)?.addEventListener('input', (e) => {
+                state.config.ads = state.config.ads || {};
+                state.config.ads[field] = e.target.value.trim();
+                setDirty(true);
+                updateJsonPreview();
+            });
         });
 
         // Inbox bindings

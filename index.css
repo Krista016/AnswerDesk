@@ -5647,3 +5647,20 @@ body.support-page .support-wyg-text p {
         height: 112px;
     }
 }
+
+.support-compliance-note {
+    margin: 12px 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: rgba(241, 245, 249, 0.88);
+    max-width: 520px;
+}
+
+@media (max-width: 768px) {
+    .support-compliance-note {
+        font-size: 11px;
+        text-align: center;
+        margin: 8px auto 0;
+    }
+}
+

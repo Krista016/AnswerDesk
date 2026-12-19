@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24/7 Verified Specialist Consultations | AnswerDesk</title>
+    <meta name="description" content="Connect in under 2 minutes with verified independent specialists for Home Appliances, Automotive, Plumbing, Pet Care, Smart Home, Consumer Rights & Tax guidance. Free initial triage; flat fee quoted upfront.">
+    <link rel="canonical" href="https://answerdesk.online/consult">
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="AnswerDesk AI Knowledge Base Index">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M8 6C8 4.9 8.9 4 10 4H30C31.1 4 32 4.9 32 6V28C32 29.1 31.1 30 30 30H22L16 36V30H10C8.9 30 8 29.1 8 28V6Z' fill='%23278b7d'/><path d='M14 14L19 19L26 12' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pages.css?v=20261122_v6">
+    <link rel="stylesheet" href="mobile-nav.css?v=20261211_v2">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#123e35">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://answerdesk.online/consult">
+    <meta property="og:site_name" content="AnswerDesk">
+    <meta property="og:title" content="24/7 Verified Specialist Consultations | AnswerDesk">
+    <meta property="og:description" content="Practical, guidance-only help for Home Appliances, Automotive, Plumbing, Pet Care, Smart Home, Consumer Rights & Tax questions. Free initial triage; fee quoted upfront.">
+    <meta property="og:image" content="https://answerdesk.online/assets/cta-expert-pro.png">
+    <style>
+        .consult-compliance-strip {
+            background: #0d2f28;
+            color: #e2f5ef;
+            font-size: 12px;
+            line-height: 1.4;
+            text-align: center;
+            padding: 8px 14px;
+            border-bottom: 1px solid rgba(94, 234, 212, 0.2);
+        }
+        .consult-hero {
+            background: linear-gradient(135deg, #123e35 0%, #174c41 58%, #0f2e27 100%);
+            color: #ffffff;
+            padding: 36px 20px 44px;
+        }
+        .consult-hero-grid {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+            align-items: center;
+        }
+        .consult-cat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 13px;
+            border-radius: 999px;
+            background: rgba(94, 234, 212, 0.16);
+            border: 1px solid rgba(94, 234, 212, 0.35);
+            color: #99f6e4;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            margin-bottom: 14px;
+        }
+        .consult-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+            flex-shrink: 0;
+        }
+        .consult-h1 {
+            font-size: clamp(28px, 3.6vw, 44px);
+            font-weight: 900;
+            line-height: 1.14;
+            margin: 0 0 12px;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+        .consult-sub {
+            font-size: 16px;
+            line-height: 1.55;
+            color: #d6ede6;
+            margin: 0 0 18px;
+            max-width: 560px;
+        }
+        .consult-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .consult-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 13px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.18s, border-color 0.18s, transform 0.15s;
+        }
+        .consult-chip:hover {
+            background: rgba(39, 139, 125, 0.92);
+            border-color: #5eead4;
+            transform: translateY(-1px);
+        }
+        .consult-quick-form {
+            display: flex;
+            gap: 8px;
+            max-width: 560px;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 14px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+        }
+        .consult-quick-input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            padding: 12px 14px;
+            font-size: 15px;
+            font-family: inherit;
+            color: #0f172a;
+            background: transparent;
+        }
+        .consult-quick-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #278b7d 0%, #165e54 100%);
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .consult-quick-btn:hover { filter: brightness(1.06); }
+        .consult-trust-line {
+            margin: 12px 0 0;
+            font-size: 12.5px;
+            color: #cbe6de;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        /* Right Split Instant Action Card */
+        .consult-action-card {
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 20px;
+            padding: 24px 22px;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+            border: 1px solid #d5e8e1;
+        }
+        .consult-card-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #065f46;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 4px 11px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .consult-card-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #123e35;
+            margin: 0 0 6px;
+        }
+        .consult-card-sub {
+            font-size: 13.5px;
+            color: #475569;
+            margin: 0 0 14px;
+            line-height: 1.45;
+        }
+        .consult-call-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 16px;
+            border-radius: 12px;
+            background: #123e35;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: background 0.16s, transform 0.15s;
+            margin-bottom: 12px;
+        }
+        .consult-call-btn:hover {
+            background: #1e6d62;
+            transform: translateY(-1px);
+        }
+        .consult-divider {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            margin: 8px 0 10px;
+        }
+        .consult-cb-form {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .consult-cb-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px 13px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 15px;
+            font-family: inherit;
+            color: #0f172a;
+            outline: none;
+        }
+        .consult-cb-input:focus {
+            border-color: #278b7d;
+            box-shadow: 0 0 0 3px rgba(39, 139, 125, 0.16);
+        }
+        .consult-cb-submit {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #278b7d 0%, #165e54 100%);
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .consult-cb-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+        .consult-cb-msg {
+            min-height: 18px;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+        .consult-cb-msg.ok { color: #047857; }
+        .consult-cb-msg.err { color: #dc2626; }
+        .consult-card-foot {
+            margin: 8px 0 0;
+            font-size: 11.5px;
+            color: #64748b;
+            line-height: 1.4;
+            text-align: center;
+        }
+        /* Below Fold Sections */
+        .consult-main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 36px 20px 56px;
+        }
+        .consult-proof-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 34px;
+        }
+        .consult-proof-card {
+            background: #ffffff;
+            border: 1.5px solid #dcebe5;
+            border-radius: 16px;
+            padding: 20px 20px;
+            box-shadow: 0 6px 20px rgba(18, 62, 53, 0.05);
+        }
+        .consult-proof-card h3 {
+            margin: 0 0 8px;
+            font-size: 16.5px;
+            font-weight: 800;
+            color: #123e35;
+        }
+        .consult-proof-card p {
+            margin: 0;
+            font-size: 13.5px;
+            color: #475569;
+            line-height: 1.55;
+        }
+        .consult-cats-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: #123e35;
+            text-align: center;
+            margin: 0 0 8px;
+        }
+        .consult-cats-sub {
+            font-size: 14.5px;
+            color: #475569;
+            text-align: center;
+            margin: 0 0 22px;
+        }
+        .consult-cats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 14px;
+        }
+        .consult-cat-link {
+            display: block;
+            background: #ffffff;
+            border: 1.5px solid #dcebe5;
+            border-radius: 14px;
+            padding: 16px 18px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+        }
+        .consult-cat-link:hover {
+            transform: translateY(-2px);
+            border-color: #278b7d;
+            box-shadow: 0 10px 24px rgba(18, 62, 53, 0.09);
+        }
+        .consult-cat-link strong {
+            display: block;
+            font-size: 15px;
+            font-weight: 800;
+            color: #123e35;
+            margin-bottom: 5px;
+        }
+        .consult-cat-link span {
+            font-size: 12.5px;
+            color: #475569;
+            line-height: 1.45;
+        }
+        @media (max-width: 900px) {
+            .consult-hero-grid { grid-template-columns: 1fr; }
+            .consult-proof-grid { grid-template-columns: 1fr; }
+            .consult-quick-form { flex-direction: column; }
+            .consult-quick-btn { width: 100%; }
+            .consult-hero { padding: 24px 14px 32px; }
+            .consult-action-card { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="consult-compliance-strip">
+        Independent 24/7 Specialist Marketplace &bull; Guidance-only (no remote access) &bull; Not affiliated with any manufacturer or brand &bull; <span data-pricing-summary>Free initial triage &bull; Flat consultation fee quoted upfront before billing</span>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="/" class="logo" id="logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 6C8 4.89543 8.89543 4 10 4H30C31.1046 4 32 4.89543 32 6V28C32 29.1046 31.1046 30 30 30H22L16 36V30H10C8.9 30 8 29.1046 8 28V6Z" fill="#278b7d"/>
+                    <path d="M14 14L19 19L26 12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-name">Answer<span class="logo-name-accent">Desk</span></span>
+                </div>
+            </a>
+            <nav class="header-nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/support" class="nav-link">Live Chat</a>
+                <a href="/faq" class="nav-link">Pricing &amp; FAQ</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </nav>
+            <a href="/support" class="header-cta">Start Live Chat</a>
+        </div>
+    </header>
+
+    <section class="consult-hero">
+        <div class="consult-hero-grid">
+            <div>
+                <div class="consult-cat-pill"><span class="consult-dot" aria-hidden="true"></span><span id="consultBadgeText">Verified Specialists Available 24/7</span></div>
+                <h1 class="consult-h1" id="consultHeadline">Get Practical Specialist Answers in Minutes</h1>
+                <p class="consult-sub" id="consultSubheadline">Save time and avoid guesswork on home appliances, automotive codes, plumbing issues, pet care triage, smart home setup, and everyday consumer questions.</p>
+
+                <div class="consult-chips" id="consultChips" aria-label="Common issues"></div>
+
+                <form class="consult-quick-form" id="consultChatForm">
+                    <input type="text" id="consultChatInput" class="consult-quick-input" placeholder="Describe your problem or error code..." aria-label="Describe your problem">
+                    <button type="submit" class="consult-quick-btn">Start Live Chat &rarr;</button>
+                </form>
+
+                <div class="consult-trust-line">
+                    <span>&#10003; Free Initial Triage</span>
+                    <span>&#10003; Fee Quoted Before Billing</span>
+                    <span>&#10003; 30-Day Refund Guarantee</span>
+                    <span>&#10003; No Remote Access</span>
+                </div>
+            </div>
+
+            <div class="consult-action-card" id="instantActionCard">
+                <div class="consult-card-badge"><span class="consult-dot" aria-hidden="true"></span>Avg. Under 2 Min Connect &bull; 24/7</div>
+                <h2 class="consult-card-title" id="consultCardTitle">Talk to a Verified Specialist Now</h2>
+                <p class="consult-card-sub">Direct phone guidance or live callback. Free initial triage &mdash; any paid consultation fee is clearly quoted upfront.</p>
+
+                <a href="/support" class="consult-call-btn" id="consultDirectCallBtn" data-contact-phone="general" data-fallback-text="Start Live Chat Consultation" data-fallback-href="/support">
+                    Call a Specialist Now
+                </a>
+
+                <div class="consult-divider">or request a 2-min callback</div>
+
+                <form class="consult-cb-form" id="consultCallbackForm">
+                    <input type="tel" id="consultCbPhone" class="consult-cb-input" placeholder="Your phone number (e.g. +1 555 010 2030)" autocomplete="tel" required>
+                    <input type="text" id="consultCbIssue" class="consult-cb-input" placeholder="Brief summary of your question (optional)" maxlength="240">
+                    <button type="submit" id="consultCbSubmit" class="consult-cb-submit">Call Me in 2 Minutes &rarr;</button>
+                    <div id="consultCbMsg" class="consult-cb-msg" aria-live="polite"></div>
+                </form>
+
+                <p class="consult-card-foot">For medical or life-threatening emergencies, call 911 immediately. Submitting requests a consultation callback only &mdash; zero recurring subscriptions.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="consult-main">
+        <div class="consult-proof-grid">
+            <div class="consult-proof-card">
+                <h3>Transparent Pricing &amp; 30-Day Refund</h3>
+                <p><span data-pricing-summary>Free initial triage &bull; Flat consultation fee quoted upfront before billing.</span> Zero hidden retainers or auto-renewing subscriptions. Unsatisfied? Request a full refund within 30 days via our Contact Desk.</p>
+            </div>
+            <div class="consult-proof-card">
+                <h3>Guidance-Only Safety Pledge</h3>
+                <p>Consultations are conducted strictly via live chat and phone. Independent specialists never request remote desktop access, device takeover tools, banking passwords, or two-factor authentication codes.</p>
+            </div>
+            <div class="consult-proof-card">
+                <h3>3-Step Rapid Resolution</h3>
+                <p>1. Share your issue via chat or callback. 2. Get matched with a vetted independent specialist in your topic area. 3. Follow clear step-by-step guidance until you have a practical action plan.</p>
+            </div>
+        </div>
+
+        <h2 class="consult-cats-title">Choose Your Specialist Area</h2>
+        <p class="consult-cats-sub">Pick a category below for tailored step-by-step guidance</p>
+        <div class="consult-cats-grid">
+            <a class="consult-cat-link" href="/consult?cat=appliances">
+                <strong>Home Appliances</strong>
+                <span>Refrigerators, washers, dryers, dishwashers, ovens, HVAC &amp; error codes.</span>
+            </a>
+            <a class="consult-cat-link" href="/consult?cat=automotive">
+                <strong>Automotive &amp; OBD-II</strong>
+                <span>Check engine lights, misfires, battery/alternator tests &amp; noise diagnostics.</span>
+            </a>
+            <a class="consult-cat-link" href="/consult?cat=plumbing">
+                <strong>Plumbing &amp; Home Systems</strong>
+                <span>Water heaters, leaks, slow drains, low pressure &amp; sump pump checks.</span>
+            </a>
+            <a class="consult-cat-link" href="/consult?cat=veterinary">
+                <strong>Veterinary &amp; Pet Care</strong>
+                <span>General pet symptom triage &amp; when to visit an in-person vet clinic.</span>
+            </a>
+            <a class="consult-cat-link" href="/consult?cat=smarthome">
+                <strong>Home Wi-Fi &amp; Smart Home</strong>
+                <span>Router coverage, mesh setup, smart thermostats, TVs &amp; home printers.</span>
+            </a>
+            <a class="consult-cat-link" href="/consult?cat=legal">
+                <strong>Legal Information</strong>
+                <span>General educational Q&amp;A on leases, contracts &amp; consumer rights.</span>
+            </a>
+            <a class="consult-cat-link" href="/consult?cat=finance">
+                <strong>Taxes &amp; Financial Education</strong>
+                <span>General educational guidance on budgeting, filings &amp; tax questions.</span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="section-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="/" class="logo footer-logo">
+                        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 6C8 4.89543 8.89543 4 10 4H30C31.1046 4 32 4.89543 32 6V28C32 29.1046 31.1046 30 30 30H22L16 36V30H10C8.9 30 8 29.1046 8 28V6Z" fill="#278b7d"/>
+                            <path d="M14 14L19 19L26 12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <div class="logo-text">
+                            <span class="logo-name" style="color: #ffffff;">Answer<span class="logo-name-accent" style="color: #5eead4;">Desk</span></span>
+                        </div>
+                    </a>
+                    <p class="footer-desc"><strong data-legal-entity style="color:#ffffff;">AnswerDesk</strong><br><span data-contact-address>Barakhamba Road, Connaught Place, New Delhi, Delhi 110001, India</span></p>
+                </div>
+                <div class="footer-col">
+                    <h4>Specialties</h4>
+                    <ul>
+                        <li><a href="/consult?cat=appliances">Home Appliances</a></li>
+                        <li><a href="/consult?cat=automotive">Automotive &amp; OBD-II</a></li>
+                        <li><a href="/consult?cat=plumbing">Plumbing &amp; Home Systems</a></li>
+                        <li><a href="/consult?cat=veterinary">Veterinary &amp; Pet Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support &amp; Info</h4>
+                    <ul>
+                        <li><a href="/support">24/7 Live Chat</a></li>
+                        <li><a href="/faq">Pricing &amp; FAQ</a></li>
+                        <li><a href="/expert-verification">Specialist Vetting</a></li>
+                        <li><a href="/contact">Contact &amp; Escalations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Policies &amp; Privacy</h4>
+                    <ul>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/terms">Terms of Service</a></li>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                        <li><a href="#cookie-settings" data-open-cookie-settings>Cookie Settings</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="brand-disclaimer">
+                    <p><strong>Disclosure:</strong> <span data-legal-entity>AnswerDesk</span> is an independent online consultation marketplace connecting users with independent specialists for guidance-only advice (no remote desktop access). We are not affiliated with, endorsed by, or sponsored by any product manufacturer, automaker, or third-party brand. Legal and tax consultations are for general educational information only and do not establish an attorney-client relationship. For medical or physical emergencies, call 911 immediately.</p>
+                </div>
+                <p>&copy; 2026 <span data-legal-entity>AnswerDesk</span>. All rights reserved. &bull; <a href="/contact" data-contact-email="support" data-fallback-text="Contact Support" data-fallback-href="/contact" style="color:inherit;text-decoration:underline;">Contact Support</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+            const CATS = {
+                appliances: {
+                    badge: 'Appliance Specialists Available 24/7',
+                    title: 'Appliance Not Cooling, Leaking, or Showing an Error Code?',
+                    sub: 'Get step-by-step diagnostics for refrigerators, washers, dryers, dishwashers, ovens, and HVAC before paying $200+ for an in-home service call.',
+                    cardTitle: 'Talk to an Appliance Specialist',
+                    phoneKey: 'appliances',
+                    chips: [
+                        ['Fridge not cooling', 'My refrigerator is running but not cooling properly'],
+                        ['Washer not draining', 'My washing machine will not drain or spin'],
+                        ['Dryer no heat', 'My dryer tumbles but has no heat'],
+                        ['Dishwasher error code', 'My dishwasher is leaking or showing an error code']
+                    ]
+                },
+                automotive: {
+                    badge: 'Automotive Specialists Available 24/7',
+                    title: 'Check Engine Light On or Car Acting Up?',
+                    sub: 'Pinpoint likely causes for OBD-II codes, misfires, battery/alternator issues, noises, and fair repair estimates before visiting a shop.',
+                    cardTitle: 'Talk to an Automotive Specialist',
+                    phoneKey: 'automotive',
+                    chips: [
+                        ['Check engine code (P0420/P0300)', 'My check engine light is on and I need OBD-II diagnostic guidance'],
+                        ['Battery / alternator test', 'My car will not start and I need to test the battery vs alternator'],
+                        ['Brakes or strange noise', 'My car is making a grinding or clicking noise while driving'],
+                        ['A/C blowing warm', 'My car A/C is blowing warm air on one or both sides']
+                    ]
+                },
+                plumbing: {
+                    badge: 'Plumbing & Home Specialists 24/7',
+                    title: 'Leak, Low Pressure, or Water Heater Problem?',
+                    sub: 'Walk through safe shut-off checks, valve troubleshooting, and clear DIY vs. licensed local plumber guidance in minutes.',
+                    cardTitle: 'Talk to a Plumbing Specialist',
+                    phoneKey: 'plumbing',
+                    chips: [
+                        ['No hot water / pilot out', 'My water heater has no hot water or the pilot light will not stay lit'],
+                        ['Sink or pipe leak', 'I have a leak under my sink or near a shut-off valve'],
+                        ['Slow drain / clog', 'My drain or toilet keeps backing up slowly'],
+                        ['Low water pressure', 'My home water pressure suddenly dropped']
+                    ]
+                },
+                veterinary: {
+                    badge: 'Pet Care Specialists Available 24/7',
+                    title: 'Worried About Your Dog or Cat? Get Fast Triage Guidance',
+                    sub: 'Speak with an independent veterinary consultant for non-emergency symptom guidance and whether an in-person clinic visit is needed. For choking, toxin ingestion, or severe distress, go to an emergency vet immediately.',
+                    cardTitle: 'Talk to a Pet Care Specialist',
+                    phoneKey: 'veterinary',
+                    chips: [
+                        ['Dog vomiting / upset stomach', 'My dog vomited or has an upset stomach and I need general triage guidance'],
+                        ['Cat behavior / eating change', 'My cat stopped eating normally and I need guidance'],
+                        ['Itching / skin rash check', 'My pet is scratching excessively or has a skin irritation'],
+                        ['When to visit emergency vet', 'Help me understand if my pet symptom needs an urgent clinic visit']
+                    ]
+                },
+                smarthome: {
+                    badge: 'Home Wi-Fi & Smart Home Specialists 24/7',
+                    title: 'Home Wi-Fi Dropping or Smart Device Offline?',
+                    sub: 'Practical, guidance-only troubleshooting for mesh routers, home printers, smart TVs, and thermostats — zero remote access required.',
+                    cardTitle: 'Talk to a Home Setup Specialist',
+                    phoneKey: 'general',
+                    chips: [
+                        ['Wi-Fi keeps disconnecting', 'My home Wi-Fi keeps disconnecting or has dead zones'],
+                        ['Home printer offline', 'My wireless printer shows offline after a router restart'],
+                        ['Smart TV no sound / HDMI', 'My smart TV or soundbar has no audio over HDMI ARC'],
+                        ['Thermostat / camera offline', 'My smart thermostat or doorbell camera will not reconnect']
+                    ]
+                },
+                legal: {
+                    badge: 'General Legal Information 24/7',
+                    title: 'Lease, Contract, or Consumer Rights Question?',
+                    sub: 'General educational guidance to help you understand options before formal action. Does not create an attorney-client relationship.',
+                    cardTitle: 'Discuss Your Consumer Question',
+                    phoneKey: 'legal',
+                    chips: [
+                        ['Security deposit dispute', 'I have a general question about a landlord security deposit dispute'],
+                        ['Contract clause review Q&A', 'I want general educational info on a contract or cancellation clause'],
+                        ['Warranty / defective product', 'I have a consumer warranty or defective product dispute question'],
+                        ['Billing / charge question', 'I have a general consumer rights question about a billing dispute']
+                    ]
+                },
+                finance: {
+                    badge: 'Tax & Financial Education 24/7',
+                    title: 'Have a Tax Filing or Personal Finance Question?',
+                    sub: 'General educational guidance on tax prep checklists, deductions, and budgeting from independent specialists.',
+                    cardTitle: 'Ask a Finance Specialist',
+                    phoneKey: 'finance',
+                    chips: [
+                        ['Tax form checklist', 'I have a general question about which tax forms I need to prepare'],
+                        ['Estimated tax basics', 'I want educational guidance on quarterly estimated taxes'],
+                        ['Deduction eligibility Q&A', 'I have a general question about common tax deductions'],
+                        ['Budgeting & planning', 'I want practical personal budgeting and savings guidance']
+                    ]
+                },
+                general: {
+                    badge: 'Verified Specialists Available 24/7',
+                    title: 'Get Practical Specialist Answers in Minutes',
+                    sub: 'Save time and avoid guesswork on home appliances, automotive codes, plumbing issues, pet care triage, smart home setup, and everyday consumer questions.',
+                    cardTitle: 'Talk to a Verified Specialist Now',
+                    phoneKey: 'general',
+                    chips: [
+                        ['Appliance not cooling / leaking', 'My appliance is not cooling or leaking'],
+                        ['Check engine light / car issue', 'My check engine light is on or car wont start'],
+                        ['Plumbing leak / water heater', 'I have a plumbing leak or water heater issue'],
+                        ['Pet symptom / vet triage', 'I need general veterinary triage guidance for my pet']
+                    ]
+                }
+            };
+
+            const params = new URLSearchParams(window.location.search || '');
+            const rawCat = (params.get('cat') || 'general').toLowerCase();
+            const activeKey = Object.prototype.hasOwnProperty.call(CATS, rawCat) ? rawCat : 'general';
+            const cfg = CATS[activeKey];
+            window.__answerdeskActiveCategory = activeKey;
+
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setText('consultBadgeText', cfg.badge);
+            setText('consultHeadline', cfg.title);
+            setText('consultSubheadline', cfg.sub);
+            setText('consultCardTitle', cfg.cardTitle);
+
+            const callBtn = document.getElementById('consultDirectCallBtn');
+            if (callBtn) callBtn.setAttribute('data-contact-phone', cfg.phoneKey);
+
+            const chipsWrap = document.getElementById('consultChips');
+            if (chipsWrap) {
+                chipsWrap.innerHTML = cfg.chips.map(([label, q]) =>
+                    `<a href="/support?q=${encodeURIComponent(q)}" class="consult-chip" data-cat="${cfg.phoneKey}">${label}</a>`
+                ).join('');
+                chipsWrap.querySelectorAll('.consult-chip').forEach((chip) => {
+                    chip.addEventListener('click', () => {
+                        if (window.AnswerDeskAnalytics && typeof window.AnswerDeskAnalytics.track === 'function') {
+                            window.AnswerDeskAnalytics.track('cta_click', {
+                                cta_id: 'consult_symptom_chip',
+                                cta_label: chip.textContent.trim(),
+                                category: cfg.phoneKey
+                            });
+                        }
+                    });
+                });
+            }
+
+            const chatForm = document.getElementById('consultChatForm');
+            const chatInput = document.getElementById('consultChatInput');
+            if (chatForm) {
+                chatForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const q = chatInput ? chatInput.value.trim() : '';
+                    if (window.AnswerDeskAnalytics && typeof window.AnswerDeskAnalytics.track === 'function') {
+                        window.AnswerDeskAnalytics.track('cta_click', {
+                            cta_id: 'consult_start_chat',
+                            cta_label: 'Consult Start Live Chat',
+                            category: cfg.phoneKey
+                        });
+                    }
+                    window.location.href = q ? '/support?q=' + encodeURIComponent(q) : '/support';
+                });
+            }
+
+            const cbForm = document.getElementById('consultCallbackForm');
+            const cbPhone = document.getElementById('consultCbPhone');
+            const cbIssue = document.getElementById('consultCbIssue');
+            const cbBtn = document.getElementById('consultCbSubmit');
+            const cbMsg = document.getElementById('consultCbMsg');
+            if (cbForm && cbPhone && cbBtn) {
+                cbForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const phone = cbPhone.value.trim();
+                    const issue = cbIssue ? cbIssue.value.trim() : '';
+                    if (phone.replace(/\D/g, '').length < 7) {
+                        cbMsg.className = 'consult-cb-msg err';
+                        cbMsg.textContent = 'Please enter a valid phone number (at least 7 digits).';
+                        return;
+                    }
+                    cbBtn.disabled = true;
+                    cbBtn.textContent = 'Submitting...';
+                    cbMsg.className = 'consult-cb-msg';
+                    cbMsg.textContent = '';
+                    try {
+                        const res = await fetch('/api/contact', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                type: 'callback',
+                                phone,
+                                category: cfg.phoneKey,
+                                subject: '2-Minute Callback Request (/consult)',
+                                message: issue
+                                    ? `Requested 2-min callback from /consult (${activeKey}). Issue: ${issue}`
+                                    : `Requested 2-min callback from /consult (${activeKey}).`
+                            })
+                        });
+                        const json = await res.json().catch(() => ({}));
+                        if (!res.ok || !json.success) {
+                            throw new Error(json.error || 'Could not submit callback request.');
+                        }
+                        if (window.AnswerDeskAnalytics && typeof window.AnswerDeskAnalytics.track === 'function') {
+                            window.AnswerDeskAnalytics.track('contact_submit', {
+                                form: 'consult_callback_2min',
+                                category: cfg.phoneKey
+                            });
+                        }
+                        cbMsg.className = 'consult-cb-msg ok';
+                        cbMsg.textContent = `Confirmed (#${json.ticketId})! A specialist will call ${phone} within ~2 minutes.`;
+                        cbPhone.value = '';
+                        if (cbIssue) cbIssue.value = '';
+                    } catch (err) {
+                        cbMsg.className = 'consult-cb-msg err';
+                        cbMsg.textContent = err.message || 'Unable to submit right now. Please try Live Chat or call directly.';
+                    } finally {
+                        cbBtn.disabled = false;
+                        cbBtn.textContent = 'Call Me in 2 Minutes →';
+                    }
+                });
+            }
+        })();
+    </script>
+    <script src="site-config.js?v=20261219_v2"></script>
+    <script src="cookie-banner.js?v=20261219_v2" defer></script>
+    <script src="/analytics.js?v=20261219_v2" defer></script>
+    <script src="mobile-nav.js?v=20261127_v5" defer></script>
+</body>
+</html>
