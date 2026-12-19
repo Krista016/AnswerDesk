@@ -20,7 +20,7 @@ const BEACON_MAX_PER_MIN = 120;
 const LIVE_SESSION_TTL_MS = 3 * 60 * 1000;
 const ANALYTICS_RETENTION_DAYS = 180;
 
-const BOT_UA_REGEX = /bot|crawl|spider|slurp|gptbot|claudebot|perplexitybot|bingpreview|ahrefs|semrush|yandex|headlesschrome/i;
+const BOT_UA_REGEX = /bot|crawl|spider|slurp|bingpreview|ahrefs|semrush|yandex|headless|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|bytespider|petalbot|facebookexternalhit|meta-externalagent|mediapartners-google|adsbot/i;
 const ALLOWED_EVENTS = new Set([
     'pageview',
     'engagement',
@@ -29,6 +29,7 @@ const ALLOWED_EVENTS = new Set([
     'chat_start',
     'chat_handoff',
     'contact_submit',
+    'form_submit',
     'client_error',
     'site_search',
     'cta_click',
@@ -528,6 +529,7 @@ function aggregateRange(store, range, healthLog, config) {
     const liveNow = Object.keys(activeClean).length;
 
     const topPages = Object.values(pageMap)
+        .filter(p => p.views > 0)
         .map(p => ({
             path: p.path,
             views: p.views,
@@ -774,10 +776,11 @@ module.exports = async function handler(req, res) {
             return sendJson(res, 400, { success: false, error: err.message });
         }
 
-        const event = cleanStr(body.event || '', 32).toLowerCase();
-        if (!ALLOWED_EVENTS.has(event)) {
+        const rawEvent = cleanStr(body.event || '', 32).toLowerCase();
+        if (!ALLOWED_EVENTS.has(rawEvent)) {
             return sendJson(res, 400, { success: false, error: 'Unsupported event' });
         }
+        const event = rawEvent === 'form_submit' ? 'contact_submit' : rawEvent;
 
         const now = new Date();
         const nowMs = now.getTime();
@@ -909,13 +912,36 @@ module.exports = async function handler(req, res) {
             sess.activeSec = Math.min(7200, (sess.activeSec || 0) + deltaSec);
             if (scrollPct > (sess.maxScroll || 0)) sess.maxScroll = scrollPct;
 
+            if (!sess.pageScroll || typeof sess.pageScroll !== 'object') sess.pageScroll = {};
+            if (!sess.pageTimeSeen || typeof sess.pageTimeSeen !== 'object') sess.pageTimeSeen = {};
+            const canTrackPageKey = Boolean(sess.pageScroll[pagePath] !== undefined || Object.keys(sess.pageScroll).length < 40);
+
             if (deltaSec > 0) {
                 pg.timeSum += deltaSec;
-                pg.timeCount += 1;
+                if (canTrackPageKey) {
+                    if (!sess.pageTimeSeen[pagePath]) {
+                        sess.pageTimeSeen[pagePath] = 1;
+                        pg.timeCount += 1;
+                    }
+                } else {
+                    pg.timeCount += 1;
+                }
             }
             if (scrollPct > 0) {
-                pg.scrollSum += scrollPct;
-                pg.scrollCount += 1;
+                if (canTrackPageKey) {
+                    const prevPgScroll = Number(sess.pageScroll[pagePath] || 0);
+                    if (prevPgScroll === 0) {
+                        sess.pageScroll[pagePath] = scrollPct;
+                        pg.scrollSum += scrollPct;
+                        pg.scrollCount += 1;
+                    } else if (scrollPct > prevPgScroll) {
+                        pg.scrollSum += (scrollPct - prevPgScroll);
+                        sess.pageScroll[pagePath] = scrollPct;
+                    }
+                } else {
+                    pg.scrollSum += scrollPct;
+                    pg.scrollCount += 1;
+                }
             }
         } else if (event === 'call_click' || event === 'call_panel_open' || event === 'chat_start' || event === 'chat_handoff' || event === 'contact_submit') {
             const catKey = category || 'general';

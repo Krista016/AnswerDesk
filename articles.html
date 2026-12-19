@@ -12,8 +12,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=20261211_v1">
-    <link rel="stylesheet" href="articles.css?v=20261211_v1">
+    <link rel="stylesheet" href="index.css?v=20261219_v1">
+    <link rel="stylesheet" href="articles.css?v=20261219_v1">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#123e35">
     
@@ -43,7 +43,7 @@
     },
     "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": 704,
+        "numberOfItems": 710,
         "itemListElement": [
             {
                 "@type": "ListItem",
@@ -272,7 +272,7 @@
     ]
 }
     </script>
-    <link rel="stylesheet" href="mobile-nav.css?v=20261211_v1">
+    <link rel="stylesheet" href="mobile-nav.css?v=20261219_v1">
 </head>
 <body>
     <header class="site-header" id="siteHeader">
@@ -302,7 +302,7 @@
         <div class="articles-hero-inner">
             <div class="kb-badge">&#128218; Verified Troubleshooting Knowledge Base</div>
             <h1 class="articles-hero-title">Browse Over 700+ Popular Problem Guides</h1>
-            <p class="articles-hero-subtitle">704 expert-verified, AI-ready step-by-step troubleshooting guides covering Microsoft, Apple, PayPal, Amazon, Antivirus, Windows Defender, appliances, OBD-II auto codes, and more.</p>
+            <p class="articles-hero-subtitle">710 expert-verified, AI-ready step-by-step troubleshooting guides covering Microsoft, Apple, PayPal, Amazon, Antivirus, Windows Defender, appliances, OBD-II auto codes, and more.</p>
             
             <div class="articles-search-wrap">
                 <div class="articles-search-box">
@@ -310,7 +310,7 @@
                         <circle cx="11" cy="11" r="8"></circle>
                         <path d="m21 21-4.3-4.3"></path>
                     </svg>
-                    <input type="text" id="articleSearchInput" class="articles-search-input" placeholder="Search 704 guides, devices, or error codes (e.g. 0x80070422, PayPal hold)..." autocomplete="off">
+                    <input type="text" id="articleSearchInput" class="articles-search-input" placeholder="Search 710 guides, devices, or error codes (e.g. 0x80070422, PayPal hold)..." autocomplete="off">
                     <button class="articles-search-clear" id="searchClearBtn" aria-label="Clear search">&times;</button>
                 </div>
             </div>
@@ -324,10 +324,77 @@
             <aside class="articles-sidebar" id="articlesSidebar">
                 <div class="sidebar-header">
                     <h3>Filter by Category</h3>
-                    <span class="total-count-badge" id="totalCountBadge">704 Guides</span>
+                    <span class="total-count-badge" id="totalCountBadge">710 Guides</span>
                 </div>
                 <div class="category-menu" id="categoryMenu">
-                    
+                    <button type="button" class="category-menu-item active" data-category="all">
+                        <span class="cat-label-wrap"><span class="cat-icon">📑</span><span class="cat-name">All Troubleshooting Guides</span></span>
+                        <span class="category-item-count">710</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="windows">
+                        <span class="cat-label-wrap"><span class="cat-icon">💻</span><span class="cat-name">Microsoft &amp; Windows</span></span>
+                        <span class="category-item-count">132</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="apple">
+                        <span class="cat-label-wrap"><span class="cat-icon">🍎</span><span class="cat-name">Apple, Mac, iPhone &amp; Watch</span></span>
+                        <span class="category-item-count">129</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="paypal">
+                        <span class="cat-label-wrap"><span class="cat-icon">💳</span><span class="cat-name">PayPal &amp; Digital Payments</span></span>
+                        <span class="category-item-count">81</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="amazon">
+                        <span class="cat-label-wrap"><span class="cat-icon">📦</span><span class="cat-name">Amazon, Prime &amp; Devices</span></span>
+                        <span class="category-item-count">80</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="antivirus">
+                        <span class="cat-label-wrap"><span class="cat-icon">🛡️</span><span class="cat-name">Antivirus &amp; Security Suites</span></span>
+                        <span class="category-item-count">75</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="defender">
+                        <span class="cat-label-wrap"><span class="cat-icon">🔐</span><span class="cat-name">Windows Defender</span></span>
+                        <span class="category-item-count">75</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="appliances">
+                        <span class="cat-label-wrap"><span class="cat-icon">🧺</span><span class="cat-name">Home Appliances</span></span>
+                        <span class="category-item-count">18</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="auto">
+                        <span class="cat-label-wrap"><span class="cat-icon">🚗</span><span class="cat-name">Automotive &amp; OBD-II</span></span>
+                        <span class="category-item-count">18</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="printers">
+                        <span class="cat-label-wrap"><span class="cat-icon">🖨️</span><span class="cat-name">Printers &amp; Hardware</span></span>
+                        <span class="category-item-count">14</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="networking">
+                        <span class="cat-label-wrap"><span class="cat-icon">📶</span><span class="cat-name">Smart Home &amp; WiFi</span></span>
+                        <span class="category-item-count">14</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="tvaudio">
+                        <span class="cat-label-wrap"><span class="cat-icon">📺</span><span class="cat-name">Smart TVs &amp; Audio</span></span>
+                        <span class="category-item-count">14</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="gaming">
+                        <span class="cat-label-wrap"><span class="cat-icon">🎮</span><span class="cat-name">Gaming Consoles</span></span>
+                        <span class="category-item-count">12</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="mobile">
+                        <span class="cat-label-wrap"><span class="cat-icon">📱</span><span class="cat-name">Mobile &amp; Android</span></span>
+                        <span class="category-item-count">12</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="veterinary">
+                        <span class="cat-label-wrap"><span class="cat-icon">🐾</span><span class="cat-name">Veterinary &amp; Pet Care</span></span>
+                        <span class="category-item-count">12</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="security">
+                        <span class="cat-label-wrap"><span class="cat-icon">🔒</span><span class="cat-name">Accounts &amp; Security</span></span>
+                        <span class="category-item-count">12</span>
+                    </button>
+                    <button type="button" class="category-menu-item" data-category="legal">
+                        <span class="cat-label-wrap"><span class="cat-icon">⚖️</span><span class="cat-name">Legal &amp; Consumer Rights</span></span>
+                        <span class="category-item-count">12</span>
+                    </button>
                 </div>
             </aside>
 
@@ -337,7 +404,7 @@
                 <div id="articlesGridView" class="articles-grid-view">
                     <div class="grid-header-bar">
                         <h2 id="currentCategoryHeading">All Troubleshooting Guides</h2>
-                        <span class="match-count-label" id="matchCountLabel">Showing 704 guides</span>
+                        <span class="match-count-label" id="matchCountLabel">Showing 710 guides</span>
                     </div>
 
                     <div class="articles-grid" id="articlesGrid">
@@ -943,8 +1010,8 @@
     <script src="articles-data-530.js?v=20261211_v1"></script>
     <script src="articles.js?v=20261127_v4"></script>
     <script src="site-config.js?v=20261127_v1"></script>
-    <script src="cookie-banner.js?v=20261211_v1" defer></script>
-    <script src="/analytics.js?v=20261127_v4" defer></script>
+    <script src="cookie-banner.js?v=20261219_v1" defer></script>
+    <script src="/analytics.js?v=20261219_v1" defer></script>
     <script src="mobile-nav.js?v=20261127_v5" defer></script>
 </body>
 </html>

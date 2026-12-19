@@ -1323,6 +1323,11 @@ body:not(.support-page) .site-footer .section-container,
 /* ==========================================================================
    STANDALONE STATIC SEO GUIDE PAGES & CATEGORY HUBS (/guides/*)
    ========================================================================== */
+body.static-guide-page,
+body.static-category-hub-page {
+    overflow-x: clip;
+}
+
 .standalone-guide-wrap {
     background: var(--iv-bg-base);
     padding: 36px 0 80px;
@@ -1713,6 +1718,8 @@ body:not(.support-page) .site-footer .section-container,
     color: var(--iv-ink);
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
     text-decoration: none;
     transition: all 0.2s ease;
 }

@@ -19,11 +19,21 @@ const path = require('path');
 const vm = require('vm');
 
 const SITE_ORIGIN = (process.env.SITE_ORIGIN || 'https://answerdesk.online').replace(/\/+$/, '');
-const LAST_MOD = '2026-12-11';
+const DEFAULT_PUBLISHED = '2026-11-21';
+const GUIDE_LAST_MOD = '2026-12-11';
+const LAST_MOD = '2026-12-19';
 const DISPLAY_DATE = 'December 2026';
+const NEW_GUIDE_DATES = {
+    'apple-id-locked-for-security-reasons-disabled-in-app-store': '2026-12-11',
+    'bitlocker-recovery-key-missing-from-microsoft-account': '2026-12-11',
+    'outlook-send-receive-error-0x80042108-and-0x80042109': '2026-12-11',
+    'windows-update-error-0x800f0922-cannot-connect-vpn-partition': '2026-12-11',
+    'windows-update-error-0x80070422-service-disabled': '2026-12-11',
+    'paypal-error-we-cant-send-your-payment-right-now-fix': '2026-12-11'
+};
 const INDEXNOW_KEY = 'a7d94f2b8e1c4a6d9b3f5e2c8a1d7f4e';
-const CSS_VER = '20261211_v2';
-const JS_VER = '20261211_v2';
+const CSS_VER = '20261219_v1';
+const JS_VER = '20261219_v1';
 
 const CATEGORIES = [
     {
@@ -593,7 +603,8 @@ function getRelatedGuides(article, byCategory, bySubCategory) {
 }
 
 // Shared Site Header HTML (root-relative clean URLs)
-function renderHeader(subText) {
+function renderHeader(subText, totalCount) {
+    const countLabel = totalCount || 710;
     return `
     <header class="site-header" id="siteHeader">
         <div class="header-inner">
@@ -610,7 +621,7 @@ function renderHeader(subText) {
             <nav class="header-nav">
                 <a href="/" class="nav-link">Home</a>
                 <a href="/support" class="nav-link">Support</a>
-                <a href="/articles" class="nav-link">All 710 Guides</a>
+                <a href="/articles" class="nav-link">All ${countLabel} Guides</a>
                 <a href="/about" class="nav-link">About Us</a>
                 <a href="/contact" class="nav-link">Contact</a>
             </nav>
@@ -620,7 +631,9 @@ function renderHeader(subText) {
 }
 
 // Shared Site Footer HTML (root-relative clean URLs + static links to major Category Hubs)
-function renderFooter() {
+function renderFooter(counts, totalCount) {
+    const c = counts || {};
+    const countLabel = totalCount || 710;
     return `
     <footer class="site-footer">
         <div class="section-container">
@@ -635,23 +648,23 @@ function renderFooter() {
                             <span class="logo-name" style="color: #ffffff;">Answer<span class="logo-name-accent" style="color: #5eead4;">Desk</span></span>
                         </div>
                     </a>
-                    <p class="footer-desc">Real help from verified experts, 24/7. Browse 704+ step-by-step troubleshooting guides or chat live with an expert.</p>
+                    <p class="footer-desc">Real help from verified experts, 24/7. Browse ${countLabel}+ step-by-step troubleshooting guides or chat live with an expert.</p>
                 </div>
                 <div class="footer-col">
                     <h4>Top Guide Hubs</h4>
                     <ul>
-                        <li><a href="/guides/category/windows">Microsoft &amp; Windows (128)</a></li>
-                        <li><a href="/guides/category/apple">Apple, Mac &amp; iPhone (128)</a></li>
-                        <li><a href="/guides/category/paypal">PayPal &amp; Payments (80)</a></li>
-                        <li><a href="/guides/category/amazon">Amazon &amp; Devices (80)</a></li>
-                        <li><a href="/guides/category/antivirus">Antivirus Suites (75)</a></li>
-                        <li><a href="/guides/category/defender">Windows Defender (75)</a></li>
+                        <li><a href="/guides/category/windows">Microsoft &amp; Windows (${c.windows || 0})</a></li>
+                        <li><a href="/guides/category/apple">Apple, Mac &amp; iPhone (${c.apple || 0})</a></li>
+                        <li><a href="/guides/category/paypal">PayPal &amp; Payments (${c.paypal || 0})</a></li>
+                        <li><a href="/guides/category/amazon">Amazon &amp; Devices (${c.amazon || 0})</a></li>
+                        <li><a href="/guides/category/antivirus">Antivirus Suites (${c.antivirus || 0})</a></li>
+                        <li><a href="/guides/category/defender">Windows Defender (${c.defender || 0})</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h4>Knowledge &amp; Support</h4>
                     <ul>
-                        <li><a href="/articles">All 704 Troubleshooting Guides</a></li>
+                        <li><a href="/articles">All ${countLabel} Troubleshooting Guides</a></li>
                         <li><a href="/support">Live 24/7 Expert Support</a></li>
                         <li><a href="/faq">Frequently Asked Questions</a></li>
                         <li><a href="/expert-verification">Expert Verification Process</a></li>
@@ -719,7 +732,9 @@ function renderFooter() {
 }
 
 // Render one standalone static HTML guide page: /guides/<slug>.html
-function renderGuidePage(article, relatedGuides) {
+function renderGuidePage(article, relatedGuides, counts, totalCount) {
+    const publishedDate = article.datePublished || NEW_GUIDE_DATES[article.id] || DEFAULT_PUBLISHED;
+    const countLabel = totalCount || 710;
     const catObj = CAT_MAP.get(article.category) || { id: article.category, label: article.categoryLabel || article.category, icon: '📑' };
     const canonicalUrl = `${SITE_ORIGIN}/guides/${article.id}`;
     const catHubUrl = `${SITE_ORIGIN}/guides/category/${catObj.id}`;
@@ -756,7 +771,7 @@ function renderGuidePage(article, relatedGuides) {
             'description': directAnswerText,
             'articleSection': article.subCategory ? `${catObj.label} — ${article.subCategory}` : catObj.label,
             'inLanguage': 'en-US',
-            'datePublished': LAST_MOD,
+            'datePublished': publishedDate,
             'dateModified': LAST_MOD,
             'url': canonicalUrl,
             'mainEntityOfPage': {
@@ -854,7 +869,7 @@ function renderGuidePage(article, relatedGuides) {
     <meta property="og:description" content="${esc(metaDesc)}">
     <meta property="og:image" content="${esc(ogImage)}">
     <meta property="article:section" content="${esc(catObj.label)}">
-    <meta property="article:published_time" content="${LAST_MOD}">
+    <meta property="article:published_time" content="${publishedDate}">
     <meta property="article:modified_time" content="${LAST_MOD}">
 
     <meta name="twitter:card" content="summary_large_image">
@@ -867,14 +882,14 @@ ${schemaJson}
     </script>
 </head>
 <body class="static-guide-page">
-    ${renderHeader('Troubleshooting Guide')}
+    ${renderHeader('Troubleshooting Guide', countLabel)}
 
     <main class="standalone-guide-wrap">
         <div class="standalone-guide-container">
             <nav class="guide-breadcrumb" aria-label="Breadcrumb">
                 <a href="/">Home</a>
                 <span aria-hidden="true">&rsaquo;</span>
-                <a href="/articles">All 710 Guides</a>
+                <a href="/articles">All ${countLabel} Guides</a>
                 <span aria-hidden="true">&rsaquo;</span>
                 <a href="${esc(catHubPath)}">${esc(catObj.label)}</a>
                 ${article.subCategory ? `<span aria-hidden="true">&rsaquo;</span><span class="crumb-current">${esc(article.subCategory)}</span>` : ''}
@@ -883,7 +898,7 @@ ${schemaJson}
             <div class="guide-top-actions">
                 <a href="/articles" class="back-to-articles-btn">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-                    Browse All 710 Guides
+                    Browse All ${countLabel} Guides
                 </a>
                 <a href="${esc(catHubPath)}" class="back-to-category-link">
                     More in ${esc(catObj.label)} &rarr;
@@ -960,7 +975,7 @@ ${schemaJson}
         <a href="${esc(supportPrefillUrl)}" class="guide-sticky-cta" id="guideStickyCta" data-cat="${esc(catObj.id)}">Chat Now &rarr;</a>
     </div>
 
-    ${renderFooter()}
+    ${renderFooter(counts, countLabel)}
 
     <script>
     (function(){
@@ -1008,7 +1023,8 @@ ${schemaJson}
 }
 
 // Render one static Category Hub page: /guides/category/<cat>.html
-function renderCategoryHubPage(catObj, catArticles, allCounts) {
+function renderCategoryHubPage(catObj, catArticles, allCounts, totalCount) {
+    const countLabel = totalCount || 710;
     const canonicalUrl = `${SITE_ORIGIN}/guides/category/${catObj.id}`;
     const pageTitle = `${catObj.label} Troubleshooting Guides (${catArticles.length} Fixes) | AnswerDesk`;
     const metaDesc = truncateText(`Browse ${catArticles.length} verified, step-by-step ${catObj.label} troubleshooting guides: ${catObj.shortDesc}`, 158);
@@ -1110,7 +1126,7 @@ ${schemaJson}
     </script>
 </head>
 <body class="static-category-hub-page">
-    ${renderHeader('Category Hub')}
+    ${renderHeader('Category Hub', countLabel)}
 
     <section class="articles-hero">
         <div class="articles-hero-inner">
@@ -1129,7 +1145,7 @@ ${schemaJson}
             <nav class="guide-breadcrumb" aria-label="Breadcrumb">
                 <a href="/">Home</a>
                 <span aria-hidden="true">&rsaquo;</span>
-                <a href="/articles">All 710 Guides</a>
+                <a href="/articles">All ${countLabel} Guides</a>
                 <span aria-hidden="true">&rsaquo;</span>
                 <span class="crumb-current">${esc(catObj.label)}</span>
             </nav>
@@ -1142,7 +1158,7 @@ ${schemaJson}
         </div>
     </main>
 
-    ${renderFooter()}
+    ${renderFooter(allCounts, countLabel)}
 
     <script src="/cookie-banner.js?v=${JS_VER}" defer></script>
     <script src="/mobile-nav.js?v=${JS_VER}" defer></script>
@@ -1178,12 +1194,105 @@ function writeSitemap(articles) {
         lines.push(`  <url>\n    <loc>${SITE_ORIGIN}/guides/category/${c.id}</loc>\n    <lastmod>${LAST_MOD}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>`);
     }
     for (const a of articles) {
-        lines.push(`  <url>\n    <loc>${SITE_ORIGIN}/guides/${a.id}</loc>\n    <lastmod>${LAST_MOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
+        lines.push(`  <url>\n    <loc>${SITE_ORIGIN}/guides/${a.id}</loc>\n    <lastmod>${GUIDE_LAST_MOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
     }
 
     lines.push('</urlset>\n');
     fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), lines.join('\n'), 'utf8');
     return corePages.length + CATEGORIES.length + articles.length;
+}
+
+// Generate rss.xml with core pages + 6 newest Dec 11 guides first + top troubleshooting guides
+function writeRssFeed(articles) {
+    const escXml = (s) => String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+
+    const buildDate = 'Sat, 19 Dec 2026 02:00:00 GMT';
+    const dec11Date = 'Fri, 11 Dec 2026 14:00:00 GMT';
+    const novDate = 'Sat, 21 Nov 2026 12:00:00 GMT';
+
+    const coreItems = [
+        {
+            title: 'AnswerDesk | 24/7 Verified Expert Answers & On-Demand Support',
+            link: `${SITE_ORIGIN}/`,
+            pubDate: buildDate,
+            desc: 'Connect with verified professionals for Tech, Appliances, Automotive, Medical, Pets, Legal & Tax guidance.'
+        },
+        {
+            title: `${articles.length}+ Troubleshooting Guides & Articles | AnswerDesk`,
+            link: `${SITE_ORIGIN}/articles`,
+            pubDate: buildDate,
+            desc: `Browse ${articles.length} step-by-step troubleshooting protocols across Windows, Mac, Mobile, Automotive, Appliances, and Payments.`
+        },
+        {
+            title: '24/7 Live Expert Consultation & Support Chat',
+            link: `${SITE_ORIGIN}/support`,
+            pubDate: buildDate,
+            desc: 'Describe your issue to be matched with a relevant verified specialist.'
+        },
+        {
+            title: 'Frequently Asked Questions | AnswerDesk',
+            link: `${SITE_ORIGIN}/faq`,
+            pubDate: buildDate,
+            desc: 'Answers about how AnswerDesk works, specialist vetting, privacy, and support options.'
+        }
+    ];
+
+    const newIds = Object.keys(NEW_GUIDE_DATES);
+    const newSet = new Set(newIds);
+    const newestGuides = newIds
+        .map(id => articles.find(a => a.id === id))
+        .filter(Boolean);
+    const otherGuides = articles
+        .filter(a => !newSet.has(a.id))
+        .slice(0, 95);
+
+    const lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        '  <channel>',
+        '    <title>AnswerDesk Troubleshooting Guides &amp; Expert Support</title>',
+        `    <link>${SITE_ORIGIN}/</link>`,
+        `    <description>Verified step-by-step troubleshooting guides (${articles.length}+) across Tech, Windows, Mac, Automotive, Home Appliances, Pets, Legal, and Financial guidance.</description>`,
+        '    <language>en-us</language>',
+        `    <lastBuildDate>${buildDate}</lastBuildDate>`,
+        `    <atom:link href="${SITE_ORIGIN}/rss.xml" rel="self" type="application/rss+xml"/>`
+    ];
+
+    for (const item of coreItems) {
+        lines.push(
+            '    <item>',
+            `      <title>${escXml(item.title)}</title>`,
+            `      <link>${escXml(item.link)}</link>`,
+            `      <guid isPermaLink="true">${escXml(item.link)}</guid>`,
+            `      <pubDate>${item.pubDate}</pubDate>`,
+            `      <description>${escXml(item.desc)}</description>`,
+            '    </item>'
+        );
+    }
+
+    for (const a of [...newestGuides, ...otherGuides]) {
+        const url = `${SITE_ORIGIN}/guides/${a.id}`;
+        const desc = truncateText((a.directAnswer || a.snippet || stripHtml(a.content) || '').trim(), 200);
+        const pubDate = NEW_GUIDE_DATES[a.id] ? dec11Date : novDate;
+        lines.push(
+            '    <item>',
+            `      <title>${escXml(truncateText(a.title, 120))}</title>`,
+            `      <link>${escXml(url)}</link>`,
+            `      <guid isPermaLink="true">${escXml(url)}</guid>`,
+            `      <pubDate>${pubDate}</pubDate>`,
+            `      <description>${escXml(desc)}</description>`,
+            '    </item>'
+        );
+    }
+
+    lines.push('  </channel>', '</rss>', '');
+    fs.writeFileSync(path.join(__dirname, 'rss.xml'), lines.join('\n'), 'utf8');
+    return coreItems.length + newestGuides.length + otherGuides.length;
 }
 
 // Generate llms.txt & llms-full.txt using clean standalone /guides/<slug> URLs
@@ -1353,13 +1462,14 @@ function main() {
         }
     }
 
-    // 1. Write 704 standalone static guide HTML pages
+    // 1. Write standalone static guide HTML pages
+    const totalCount = articles.length;
     let totalWordCount = 0;
     let minWords = Infinity;
     let maxWords = 0;
     for (const a of articles) {
         const related = getRelatedGuides(a, byCategory, bySubCategory);
-        const html = renderGuidePage(a, related);
+        const html = renderGuidePage(a, related, counts, totalCount);
         fs.writeFileSync(path.join(guidesDir, `${a.id}.html`), html, 'utf8');
 
         // Measure visible article word count
@@ -1370,15 +1480,16 @@ function main() {
         if (words > maxWords) maxWords = words;
     }
 
-    // 2. Write 16 static Category Hub pages
+    // 2. Write static Category Hub pages
     for (const catObj of CATEGORIES) {
         const catArticles = byCategory.get(catObj.id) || [];
-        const html = renderCategoryHubPage(catObj, catArticles, counts);
+        const html = renderCategoryHubPage(catObj, catArticles, counts, totalCount);
         fs.writeFileSync(path.join(catDir, `${catObj.id}.html`), html, 'utf8');
     }
 
-    // 3. Write sitemap.xml, llms.txt, llms-full.txt, robots.txt, and IndexNow files
+    // 3. Write sitemap.xml, rss.xml, llms.txt, llms-full.txt, robots.txt, and IndexNow files
     const sitemapCount = writeSitemap(articles);
+    const rssCount = writeRssFeed(articles);
     writeLlmsFiles(articles, counts);
     writeCrawlAndIndexNowFiles(articles);
 
@@ -1386,7 +1497,7 @@ function main() {
     console.log(`Generated ${articles.length} standalone static guide pages in /guides/<slug>.html`);
     console.log(`Generated ${CATEGORIES.length} static category hub pages in /guides/category/<cat>.html`);
     console.log(`Visible guide article words: avg=${Math.round(totalWordCount / articles.length)}, min=${minWords}, max=${maxWords}`);
-    console.log(`Updated sitemap.xml (${sitemapCount} clean HTML URLs), llms.txt, llms-full.txt, robots.txt, and IndexNow key.`);
+    console.log(`Updated sitemap.xml (${sitemapCount} URLs), rss.xml (${rssCount} items), llms.txt, llms-full.txt, robots.txt, and IndexNow key.`);
     console.log(`Done in ${elapsed}s.`);
 }
 

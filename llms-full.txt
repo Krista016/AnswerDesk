@@ -1,7 +1,7 @@
 # AnswerDesk Complete Troubleshooting Corpus (710 Verified Guides)
 
 Source: https://answerdesk.online/articles
-Last Updated: 2026-12-11
+Last Updated: 2026-12-19
 
 ## Microsoft & Windows (132 Guides)
 Category Hub: https://answerdesk.online/guides/category/windows

@@ -2,7 +2,7 @@
 
 const { isAuthenticated, sendJson } = require('./_store.js');
 
-const INDEXNOW_KEY = 'ad7f4c9e2b8140f6a3c5d8e9f1b2c3d4';
+const INDEXNOW_KEY = 'a7d94f2b8e1c4a6d9b3f5e2c8a1d7f4e';
 const SITE_HOST = 'answerdesk.online';
 
 module.exports = async function handler(req, res) {

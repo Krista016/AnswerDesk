@@ -87,9 +87,17 @@
 
     function inferCategoryFromContext() {
         const params = new URLSearchParams(window.location.search || '');
-        const urlCat = params.get('cat');
+        const urlCat = params.get('cat') || params.get('category');
         if (urlCat) return urlCat;
         if (window.__answerdeskActiveCategory) return window.__answerdeskActiveCategory;
+        const path = window.location.pathname || '';
+        const hubMatch = path.match(/^\/guides\/category\/([a-z0-9_-]+)/i);
+        if (hubMatch) return hubMatch[1].toLowerCase();
+        const guideEl = document.getElementById('guideInlineForm') || document.getElementById('guideStickyCta');
+        if (guideEl) {
+            const dc = (guideEl.getAttribute('data-cat') || '').trim().toLowerCase();
+            if (dc) return dc;
+        }
         return '';
     }
 
@@ -207,11 +215,18 @@
         }
     }
 
+    let pageviewSent = false;
+
     function sendPageView() {
+        if (pageviewSent) return;
+        pageviewSent = true;
         let loadMs = 0;
         try {
             const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-            if (nav && nav.loadEventEnd > 0) loadMs = Math.round(nav.loadEventEnd);
+            if (nav) {
+                if (nav.loadEventEnd > 0) loadMs = Math.round(nav.loadEventEnd);
+                else if (nav.domContentLoadedEventEnd > 0) loadMs = Math.round(nav.domContentLoadedEventEnd);
+            }
         } catch (_) {}
         sendBeaconEvent({
             event: 'pageview',
@@ -228,6 +243,7 @@
     }
 
     function flushEngagement() {
+        if (!pageviewSent) sendPageView();
         if (activeStart) {
             activeMs += Date.now() - activeStart;
             activeStart = document.visibilityState === 'visible' ? Date.now() : 0;
@@ -433,7 +449,9 @@
         flush: flushEngagement
     };
 
-    window.addEventListener('load', () => {
-        setTimeout(sendPageView, 120);
-    }, { once: true });
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', sendPageView, { once: true });
+    } else {
+        sendPageView();
+    }
 })();

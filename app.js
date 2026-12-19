@@ -731,7 +731,7 @@
                     throw new Error(json.error || 'Could not submit callback request.');
                 }
                 if (window.AnswerDeskAnalytics && typeof window.AnswerDeskAnalytics.track === 'function') {
-                    window.AnswerDeskAnalytics.track('form_submit', {
+                    window.AnswerDeskAnalytics.track('contact_submit', {
                         form: 'callback_2min',
                         category: detectedCategory || 'general'
                     });
