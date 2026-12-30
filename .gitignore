@@ -5,6 +5,7 @@
 
 node_modules/
 data/
+reports/
 
 # OS metadata
 .DS_Store
@@ -52,3 +53,7 @@ convert-*.js
 process-image.js
 verify-all-3d.js
 step_*.txt
+
+# Video outputs
+shorts-output/
+*.mp4

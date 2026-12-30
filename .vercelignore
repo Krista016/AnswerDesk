@@ -4,6 +4,7 @@
 node_modules/
 .agents/
 data/
+reports/
 
 # Non-production test, benchmark & scratch files
 tests/
@@ -39,4 +40,6 @@ convert-all.js
 process-image.js
 step_*.txt
 debug*
+shorts-output/
+*.mp4
 *.log

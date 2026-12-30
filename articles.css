@@ -861,6 +861,7 @@
     gap: 20px;
 }
 
+.resolver-question h3,
 .resolver-question h4 {
     font-size: 18px;
     font-weight: 800;

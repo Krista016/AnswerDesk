@@ -34,10 +34,10 @@
     ];
 
     const PAGE_SIZE = 24;
-    const DEFAULT_TITLE = '700+ Troubleshooting Guides & Articles | AnswerDesk';
-    const DEFAULT_DESC = 'Browse 700+ step-by-step troubleshooting guides and diagnostic articles covering Windows, Mac, mobile, automotive, home systems, pets, and more.';
+    const DEFAULT_TITLE = '1,100+ Troubleshooting Guides & Articles | AnswerDesk';
+    const DEFAULT_DESC = 'Browse 1,100+ step-by-step troubleshooting guides and diagnostic articles covering Windows, Mac, mobile, automotive, home systems, pets, legal rights, and more.';
 
-    // Precompute lowercase search index once for instant filtering across 700+ articles
+    // Precompute lowercase search index once for instant filtering across 1,100+ articles
     const SEARCH_INDEX = new Map();
     ARTICLES_DATA.forEach(article => {
         const plainContent = (article.content || '').replace(/<[^>]+>/g, ' ');
