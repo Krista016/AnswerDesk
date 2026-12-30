@@ -170,10 +170,35 @@
     window.addEventListener('scroll', updateScroll, { passive: true });
     updateScroll();
 
-    // Core Web Vitals (LCP, CLS, TTFB)
+    // Core Web Vitals (LCP, CLS, TTFB) + real window load time
     let latestLcpMs = 0;
     let totalCls = 0;
+    let capturedLoadMs = 0;
     let vitalsSent = false;
+
+    function measureLoadMs() {
+        try {
+            const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            if (!nav) return 0;
+            const raw = nav.loadEventEnd > 0 ? nav.loadEventEnd
+                : (nav.domComplete > 0 ? nav.domComplete
+                    : (nav.domContentLoadedEventEnd > 0 ? nav.domContentLoadedEventEnd : 0));
+            const ms = Math.round(raw);
+            return (ms > 0 && ms < 60000) ? ms : 0;
+        } catch (_) {
+            return 0;
+        }
+    }
+
+    if (document.readyState === 'complete') {
+        capturedLoadMs = measureLoadMs();
+    } else {
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                capturedLoadMs = measureLoadMs();
+            }, 50);
+        }, { once: true });
+    }
 
     function initWebVitals() {
         try {
@@ -211,12 +236,14 @@
                 ttfbMs = Math.round(nav.responseStart);
             }
         } catch (_) {}
-        if (latestLcpMs > 0 || ttfbMs > 0 || totalCls >= 0) {
+        const loadMs = capturedLoadMs || measureLoadMs();
+        if (latestLcpMs > 0 || ttfbMs > 0 || totalCls >= 0 || loadMs > 0) {
             sendBeaconEvent({
                 event: 'web_vitals',
                 lcp_ms: latestLcpMs,
                 cls: Number(totalCls.toFixed(4)),
-                ttfb_ms: ttfbMs
+                ttfb_ms: ttfbMs,
+                load_ms: loadMs
             });
         }
     }
@@ -226,17 +253,9 @@
     function sendPageView() {
         if (pageviewSent) return;
         pageviewSent = true;
-        let loadMs = 0;
-        try {
-            const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-            if (nav) {
-                if (nav.loadEventEnd > 0) loadMs = Math.round(nav.loadEventEnd);
-                else if (nav.domContentLoadedEventEnd > 0) loadMs = Math.round(nav.domContentLoadedEventEnd);
-            }
-        } catch (_) {}
         sendBeaconEvent({
             event: 'pageview',
-            load_ms: loadMs,
+            load_ms: capturedLoadMs || measureLoadMs(),
             category: inferCategoryFromContext()
         });
 

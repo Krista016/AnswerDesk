@@ -58,12 +58,12 @@ module.exports = async function handler(req, res) {
 
     // 2. Core Public Pages & SEO Files Check
     if (process.env.VERCEL === '1') {
-        const probeRoutes = ['/', '/support', '/articles', '/contact', '/faq', '/sitemap.xml', '/robots.txt', '/.well-known/security.txt'];
+        const probeRoutes = ['/', '/support', '/articles', '/contact', '/faq', '/sitemap.xml', '/robots.txt', '/llms.txt', '/rss.xml', '/.well-known/security.txt'];
         const host = req.headers.host || process.env.VERCEL_URL || 'answerdesk.online';
         const origin = `https://${host}`;
         const probeStart = Date.now();
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 3500);
+        const timer = setTimeout(() => ctrl.abort(), 6000);
         try {
             const results = await Promise.all(probeRoutes.map(async (route) => {
                 try {
@@ -87,7 +87,7 @@ module.exports = async function handler(req, res) {
         const requiredFiles = [
             'home.html', 'index.html', 'support.html', 'contact.html',
             'articles.html', 'faq.html', 'about.html', 'privacy.html',
-            'terms.html', '404.html', 'sitemap.xml', 'robots.txt', '.well-known/security.txt'
+            'terms.html', '404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'rss.xml', '.well-known/security.txt'
         ];
         const missing = requiredFiles.filter(f => !fs.existsSync(path.join(ROOT_DIR, f)));
         checks.push({

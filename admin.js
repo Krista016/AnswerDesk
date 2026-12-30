@@ -28,6 +28,15 @@
         if (badge) badge.style.display = state.dirty ? 'inline-block' : 'none';
     }
 
+    async function handleAuthFailure(res) {
+        if (res && res.status === 401) {
+            await loadAdminSession();
+            showToast('Session expired. Please sign in again.', true);
+            return true;
+        }
+        return false;
+    }
+
     function escapeHtml(str) {
         return String(str || '')
             .replace(/&/g, '&amp;')
@@ -371,24 +380,31 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ id, status: nextStatus })
                 });
-                const json = await res.json();
+                if (await handleAuthFailure(res)) return;
+                const json = await res.json().catch(() => ({}));
                 if (json.success) {
                     state.submissions = json.submissions;
                     renderInbox();
                     showToast(`Ticket #${id} marked ${nextStatus}.`);
+                } else {
+                    showToast(json.error || 'Could not update ticket.', true);
                 }
             });
             card.querySelector('.delete-ticket-btn').addEventListener('click', async () => {
+                if (!window.confirm(`Permanently delete ticket #${id}? This cannot be undone.`)) return;
                 const res = await fetch('/api/admin-config', {
                     method: 'DELETE',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ id })
                 });
-                const json = await res.json();
+                if (await handleAuthFailure(res)) return;
+                const json = await res.json().catch(() => ({}));
                 if (json.success) {
                     state.submissions = json.submissions;
                     renderInbox();
                     showToast(`Ticket #${id} deleted.`);
+                } else {
+                    showToast(json.error || 'Could not delete ticket.', true);
                 }
             });
         });
@@ -429,8 +445,10 @@
         $('kpiTotalConv').textContent = String(s.totalConversions || 0);
         $('kpiConvSplitSub').textContent = `${s.chatStarts || 0} chats • ${s.contactSubmits || 0} forms`;
         $('kpiBounce').textContent = `${s.bounceRatePct || 0}%`;
-        $('kpiLoadSub').textContent = `${s.avgLoadMs || 0} ms avg load`;
         const wv = data.webVitals || {};
+        $('kpiLoadSub').textContent = s.avgLoadMs > 0
+            ? `${s.avgLoadMs} ms avg load`
+            : (wv.avgTtfbMs ? `TTFB ${wv.avgTtfbMs} ms` : '— avg load');
         if ($('kpiVitalsSub')) {
             const lcpTxt = wv.avgLcpMs ? `${(wv.avgLcpMs / 1000).toFixed(2)}s` : '—';
             const clsTxt = wv.samples ? String(wv.avgCls) : '—';
@@ -1104,6 +1122,7 @@
             fetch(`/api/analytics?range=${encodeURIComponent(range)}`, { cache: 'no-store' }),
             fetch('/api/health', { cache: 'no-store' })
         ]);
+        if (await handleAuthFailure(anRes)) return;
         const anJson = await anRes.json().catch(() => ({}));
         const hJson = await hRes.json().catch(() => ({}));
         if (anRes.ok && anJson.success) {
@@ -1400,6 +1419,7 @@
             btn.textContent = 'Pinging IndexNow...';
             try {
                 const res = await fetch('/api/indexnow', { method: 'POST' });
+                if (await handleAuthFailure(res)) return;
                 const json = await res.json().catch(() => ({}));
                 if (!res.ok || !json.success) {
                     throw new Error(json.error || 'IndexNow submission failed');
@@ -1418,11 +1438,15 @@
             showToast('Live site health & uptime check completed.');
         });
         $('clearAnalyticsBtn')?.addEventListener('click', async () => {
+            if (!window.confirm('Permanently clear ALL stored analytics data (visitors, sessions, charts, 404s, JS errors)? This cannot be undone.')) return;
             const res = await fetch('/api/analytics', { method: 'DELETE' });
-            const json = await res.json();
+            if (await handleAuthFailure(res)) return;
+            const json = await res.json().catch(() => ({}));
             if (json.success) {
                 await loadAnalyticsAndHealth();
                 showToast('Analytics data cleared.');
+            } else {
+                showToast(json.error || 'Could not clear analytics.', true);
             }
         });
 
@@ -1576,10 +1600,36 @@
             });
         });
 
-        // Inbox bindings
+        // Inbox bindings (refresh tickets only so unsaved config edits are never clobbered)
         $('inboxTypeFilter')?.addEventListener('change', renderInbox);
         $('inboxStatusFilter')?.addEventListener('change', renderInbox);
-        $('refreshInboxBtn')?.addEventListener('click', loadAdminSession);
+        $('refreshInboxBtn')?.addEventListener('click', async () => {
+            const btn = $('refreshInboxBtn');
+            const orig = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Refreshing...';
+            try {
+                const res = await fetch('/api/admin-config', { cache: 'no-store' });
+                if (await handleAuthFailure(res)) return;
+                const json = await res.json().catch(() => ({}));
+                if (res.ok && json.success) {
+                    state.submissions = json.submissions || [];
+                    renderInbox();
+                    showToast('Inbox refreshed.');
+                } else {
+                    showToast(json.error || 'Could not refresh inbox.', true);
+                }
+            } finally {
+                btn.disabled = false;
+                btn.textContent = orig;
+            }
+        });
+        window.addEventListener('beforeunload', (e) => {
+            if (state.dirty) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
 
         // Export / Import bindings
         $('exportJsonBtn')?.addEventListener('click', () => {
@@ -1606,6 +1656,14 @@
             reader.onload = () => {
                 try {
                     const parsed = JSON.parse(String(reader.result));
+                    if (!parsed || typeof parsed !== 'object'
+                        || !parsed.phone || typeof parsed.phone !== 'object'
+                        || !parsed.email || typeof parsed.email !== 'object'
+                        || !Array.isArray(parsed.categories)) {
+                        showToast('Invalid config format: requires phone, email, and categories.', true);
+                        e.target.value = '';
+                        return;
+                    }
                     state.config = parsed;
                     setDirty(true);
                     populateFormFromConfig();
@@ -1614,6 +1672,7 @@
                 } catch (_) {
                     showToast('Invalid JSON file.', true);
                 }
+                e.target.value = '';
             };
             reader.readAsText(file);
         });

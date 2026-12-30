@@ -671,7 +671,7 @@ textarea:focus {
 }
 
 .info-tooltip-wrap {
-    position: relative;
+    position: static;
     display: inline-flex;
     align-items: center;
 }
@@ -705,7 +705,9 @@ textarea:focus {
     position: absolute;
     top: calc(100% + 8px);
     left: 0;
-    width: min(320px, calc(100vw - 48px));
+    right: auto;
+    width: min(360px, 100%);
+    max-width: 100%;
     background: var(--deep);
     color: #f4f7f0;
     padding: 12px 14px;
@@ -791,6 +793,15 @@ textarea:focus {
     overflow: auto;
 }
 
+@media (max-width: 1120px) {
+    .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .compliance-list {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 900px) {
     .grid-2,
     .add-cat-grid,
@@ -801,9 +812,6 @@ textarea:focus {
     .add-cat-submit,
     .cat-row-fields .span-2 {
         grid-column: span 1;
-    }
-    .info-tooltip-wrap {
-        position: static;
     }
     .info-tooltip-popover {
         left: 0;
@@ -817,7 +825,7 @@ textarea:focus {
 
 @media (max-width: 520px) {
     .kpi-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -1088,12 +1096,25 @@ textarea:focus {
     border-color: #fde047;
 }
 
+/* KPI grid responsive overrides declared in descending order after base rule */
 @media (max-width: 1120px) {
     .kpi-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .compliance-list {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

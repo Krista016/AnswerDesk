@@ -20,7 +20,61 @@ const BEACON_MAX_PER_MIN = 120;
 const LIVE_SESSION_TTL_MS = 3 * 60 * 1000;
 const ANALYTICS_RETENTION_DAYS = 180;
 
-const BOT_UA_REGEX = /bot|crawl|spider|slurp|bingpreview|ahrefs|semrush|yandex|headless|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|bytespider|petalbot|facebookexternalhit|meta-externalagent|mediapartners-google|adsbot/i;
+const BOT_UA_REGEX = /bot|crawl|spider|slurp|bingpreview|ahrefs|semrush|yandex|headless|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|bytespider|petalbot|facebookexternalhit|facebookbot|meta-externalagent|meta-externalfetcher|mediapartners-google|adsbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-searchbot|claude-user|anthropic-ai|perplexitybot|perplexity-user|applebot|google-extended|ccbot|duckassistbot|amazonbot|mistralai-user/i;
+
+const CATEGORY_ALIAS_MAP = {
+    windows: 'microsoft',
+    defender: 'microsoft',
+    outlook: 'microsoft',
+    office: 'microsoft',
+    computers: 'microsoft',
+    pc: 'microsoft',
+    apple: 'ios',
+    mac: 'ios',
+    iphone: 'ios',
+    ipad: 'ios',
+    macos: 'ios',
+    paypal: 'crypto',
+    payments: 'crypto',
+    banking: 'crypto',
+    venmo: 'crypto',
+    zelle: 'crypto',
+    cashapp: 'crypto',
+    auto: 'automotive',
+    car: 'automotive',
+    cars: 'automotive',
+    vehicle: 'automotive',
+    mobile: 'android',
+    phone: 'android',
+    samsung: 'android',
+    pixel: 'android',
+    gaming: 'xbox',
+    ps5: 'xbox',
+    playstation: 'xbox',
+    nintendo: 'xbox',
+    switch: 'xbox',
+    security: 'account',
+    amazon: 'account',
+    accounts: 'account',
+    billing: 'subscription',
+    subscriptions: 'subscription',
+    pets: 'veterinary',
+    pet: 'veterinary',
+    dog: 'veterinary',
+    cat: 'veterinary',
+    vet: 'veterinary',
+    tax: 'finance',
+    taxes: 'finance',
+    accounting: 'finance',
+    health: 'medical',
+    doctor: 'medical'
+};
+
+function normalizeAnalyticsCategory(raw) {
+    const cleaned = cleanStr(String(raw || ''), 40).toLowerCase();
+    if (!cleaned) return '';
+    return CATEGORY_ALIAS_MAP[cleaned] || cleaned;
+}
 const ALLOWED_EVENTS = new Set([
     'pageview',
     'engagement',
@@ -144,11 +198,14 @@ function classifyChannel(utmSource, utmMedium, clickType, referrerHost) {
     if (/(copilot\.microsoft\.com|you\.com|phind\.com|kagi\.com)/.test(ref) || src.includes('copilot')) {
         return 'AI Search (Copilot)';
     }
+    if (/meta\.ai/.test(ref) || src === 'meta_ai' || src === 'metaai') {
+        return 'AI Search (Meta AI)';
+    }
 
     // Organic search engines
     if (/google\./.test(ref)) return 'Organic Google';
     if (/bing\./.test(ref)) return 'Organic Bing';
-    if (/(duckduckgo\.|yahoo\.|ecosia\.|search\.brave\.com|search\.)/.test(ref)) {
+    if (/(duckduckgo\.|yahoo\.|ecosia\.|search\.brave\.com|yandex\.|search\.)/.test(ref)) {
         return 'Organic Search (Other)';
     }
 
@@ -317,7 +374,17 @@ function aggregateRange(store, range, healthLog, config) {
         if (!d) continue;
 
         const dayVisitors = Array.isArray(d.visitors) ? d.visitors : [];
-        dayVisitors.forEach(v => uniqueVisitorsSet.add(v));
+        const sessObj = d.sessions || {};
+        const sessEntries = Object.values(sessObj).filter(Boolean);
+        const realSessions = sessEntries.filter(s => Number(s.views || 0) > 0);
+        const useFallbackAll = realSessions.length === 0 && (d.views || 0) > 0 && sessEntries.length > 0;
+        const effectiveSessions = useFallbackAll ? sessEntries : realSessions;
+        const dayRealSessionCount = effectiveSessions.length;
+
+        const cappedVisitors = dayRealSessionCount > 0
+            ? dayVisitors.slice(0, dayRealSessionCount)
+            : ((d.views || 0) > 0 ? dayVisitors : []);
+        cappedVisitors.forEach(v => uniqueVisitorsSet.add(v));
 
         pageViews += d.views || 0;
         newVisitors += d.newVisitors || 0;
@@ -361,16 +428,13 @@ function aggregateRange(store, range, healthLog, config) {
         dailySeries.push({
             date: dayKey,
             views: d.views || 0,
-            visitors: dayVisitors.length,
+            visitors: cappedVisitors.length,
             callClicks: d.callClicks || 0,
             conversions: dayConversions
         });
 
-        // Sessions & Exit Pages
-        const sessObj = d.sessions || {};
-        for (const sid of Object.keys(sessObj)) {
-            const s = sessObj[sid];
-            if (!s) continue;
+        // Sessions & Exit Pages (only count real sessions that recorded a pageview)
+        for (const s of effectiveSessions) {
             sessionsCount++;
             const sec = Number(s.activeSec || 0);
             const scr = Number(s.maxScroll || 0);
@@ -465,16 +529,17 @@ function aggregateRange(store, range, healthLog, config) {
         for (const k of Object.keys(d.browsers || {})) incCounter(browserMap, k, d.browsers[k]);
         for (const k of Object.keys(d.os || {})) incCounter(osMap, k, d.os[k]);
 
-        // Categories
+        // Categories (consolidate guide/alias slugs into canonical department keys)
         for (const ck of Object.keys(d.categories || {})) {
             const cm = d.categories[ck];
-            if (!categoryMap[ck]) {
-                categoryMap[ck] = { category: ck, views: 0, chatStarts: 0, callPanelOpens: 0, callClicks: 0 };
+            const canon = normalizeAnalyticsCategory(ck) || 'general';
+            if (!categoryMap[canon]) {
+                categoryMap[canon] = { category: canon, views: 0, chatStarts: 0, callPanelOpens: 0, callClicks: 0 };
             }
-            categoryMap[ck].views += cm.views || 0;
-            categoryMap[ck].chatStarts += cm.chatStarts || 0;
-            categoryMap[ck].callPanelOpens += cm.callPanelOpens || 0;
-            categoryMap[ck].callClicks += cm.callClicks || 0;
+            categoryMap[canon].views += cm.views || 0;
+            categoryMap[canon].chatStarts += cm.chatStarts || 0;
+            categoryMap[canon].callPanelOpens += cm.callPanelOpens || 0;
+            categoryMap[canon].callClicks += cm.callClicks || 0;
         }
 
         // CTA Clicks
@@ -617,10 +682,12 @@ function aggregateRange(store, range, healthLog, config) {
         .filter(ev => !cutoffTs || Date.parse(ev.ts) >= cutoffTs)
         .slice(0, 500);
 
-    const avgSessionsPerVisitor = uniqueVisitorsSet.size > 0
-        ? Number((sessionsCount / uniqueVisitorsSet.size).toFixed(2))
+    const uniqueCap = sessionsCount > 0 ? sessionsCount : pageViews;
+    const uniqueVisitors = Math.min(uniqueVisitorsSet.size, uniqueCap);
+    const avgSessionsPerVisitor = uniqueVisitors > 0
+        ? Number((sessionsCount / uniqueVisitors).toFixed(2))
         : 0;
-    const repeatSessions = Math.max(0, sessionsCount - uniqueVisitorsSet.size);
+    const repeatSessions = Math.max(0, sessionsCount - uniqueVisitors);
 
     const totalDevViews = Object.values(deviceMap).reduce((a, b) => a + b, 0);
     const deviceBreakdown = Object.entries(deviceMap)
@@ -668,7 +735,7 @@ function aggregateRange(store, range, healthLog, config) {
     return {
         range,
         summary: {
-            uniqueVisitors: uniqueVisitorsSet.size,
+            uniqueVisitors,
             pageViews,
             sessions: sessionsCount,
             avgSessionsPerVisitor,
@@ -809,7 +876,7 @@ module.exports = async function handler(req, res) {
         const refHost = cleanStr(body.referrer_host || '', 80);
         const channel = classifyChannel(utmSource, utmMedium, clickType, refHost);
         const sourceKey = `${channel}|${utmCampaign}`;
-        const category = cleanStr(body.category || '', 40).toLowerCase();
+        const category = normalizeAnalyticsCategory(body.category || '');
 
         const store = await loadAnalyticsStore();
         store.activeSessions = pruneActiveSessions(store.activeSessions, nowMs);
@@ -824,9 +891,6 @@ module.exports = async function handler(req, res) {
         const day = store.days[dayKey];
 
         if (!Array.isArray(day.visitors)) day.visitors = [];
-        if (!day.visitors.includes(visitorHash) && day.visitors.length < 25000) {
-            day.visitors.push(visitorHash);
-        }
         if (!Array.isArray(day.hourly) || day.hourly.length !== 24) day.hourly = Array(24).fill(0);
         if (!Array.isArray(day.hourlyConversions) || day.hourlyConversions.length !== 24) day.hourlyConversions = Array(24).fill(0);
         if (!day.landingPages) day.landingPages = {};
@@ -867,6 +931,10 @@ module.exports = async function handler(req, res) {
 
             if (!sess.countedVisitor) {
                 sess.countedVisitor = true;
+                sess.visitorHash = visitorHash;
+                if (!day.visitors.includes(visitorHash) && day.visitors.length < 25000) {
+                    day.visitors.push(visitorHash);
+                }
                 if (body.is_returning === true) {
                     day.returningVisitors = (day.returningVisitors || 0) + 1;
                 } else {
@@ -898,7 +966,8 @@ module.exports = async function handler(req, res) {
             incCounter(day.os, uaInfo.os, 1);
 
             const loadMs = Number(body.load_ms || 0);
-            if (loadMs > 0 && loadMs < 60000) {
+            if (loadMs > 0 && loadMs < 60000 && !sess.loadCounted) {
+                sess.loadCounted = true;
                 day.loadSum = (day.loadSum || 0) + loadMs;
                 day.loadCount = (day.loadCount || 0) + 1;
             }
@@ -1052,6 +1121,12 @@ module.exports = async function handler(req, res) {
             if (ttfb > 0 && ttfb < 30000) {
                 day.webVitals.ttfbSum += Math.round(ttfb);
                 day.webVitals.ttfbCount += 1;
+            }
+            const loadMs = Number(body.load_ms || 0);
+            if (loadMs > 0 && loadMs < 60000 && !sess.loadCounted) {
+                sess.loadCounted = true;
+                day.loadSum = (day.loadSum || 0) + Math.round(loadMs);
+                day.loadCount = (day.loadCount || 0) + 1;
             }
         } else if (event === 'not_found_404') {
             const refInfo = cleanStr(body.referrer_host || body.referrer_path || 'Direct', 100) || 'Direct';

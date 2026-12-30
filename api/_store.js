@@ -429,6 +429,9 @@ function collectConfigWarnings(config) {
             warnings.push(`Category "${cat.label}" uses a 555-01XX placeholder number.`);
         }
     }
+    if (config.email?.masterOverrideAll && !config.email?.masterEmail) {
+        warnings.push('Master Email Override is ON, but Master Catch-All Email is blank — set a Master Email or disable Override so section emails work properly.');
+    }
     return warnings;
 }
 
