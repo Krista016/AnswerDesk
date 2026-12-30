@@ -514,11 +514,14 @@ function aggregateRange(store, range, healthLog, config) {
             sourceMap[sk].conversions += sm.conversions || 0;
         }
 
-        // Referrers
+        // Referrers (re-classify known search/AI hosts cleanly on historical rows)
         for (const rk of Object.keys(d.referrers || {})) {
             const rm = d.referrers[rk];
+            const host = rm.host || rk;
+            const normChannel = classifyChannel('', '', '', host);
+            const displayChannel = (normChannel && normChannel !== 'Referral' && normChannel !== 'Direct') ? normChannel : (rm.channel || 'Referral');
             if (!referrerMap[rk]) {
-                referrerMap[rk] = { host: rm.host || rk, channel: rm.channel || 'Referral', views: 0, conversions: 0 };
+                referrerMap[rk] = { host, channel: displayChannel, views: 0, conversions: 0 };
             }
             referrerMap[rk].views += rm.views || 0;
             referrerMap[rk].conversions += rm.conversions || 0;
@@ -724,10 +727,13 @@ function aggregateRange(store, range, healthLog, config) {
     const uptimePct = hList.length > 0 ? Number(((okHealth / hList.length) * 100).toFixed(1)) : 100;
 
     const cfgWarnings = collectConfigWarnings(config);
+    const phoneWarnings = cfgWarnings.filter(w => /555|phone/i.test(w));
+    const emailWarnings = cfgWarnings.filter(w => /email/i.test(w));
     const compliance = {
         noRawIpStored: true,
         firstPartyOnlyNoThirdPartyPixels: true,
-        noPlaceholder555Numbers: cfgWarnings.length === 0,
+        noPlaceholder555Numbers: phoneWarnings.length === 0,
+        emailRoutingConfigured: emailWarnings.length === 0,
         httpsCanonicalConfigured: true,
         privacyPolicyAndCookieBannerActive: true
     };

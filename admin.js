@@ -679,6 +679,7 @@
             ['Zero Raw Visitor IP Stored', comp.noRawIpStored],
             ['Consent-Gated Ad Pixels & Zero Raw IP', comp.firstPartyOnlyNoThirdPartyPixels !== false],
             ['Zero Fake 555 Phone Numbers', comp.noPlaceholder555Numbers],
+            ['Email Routing Configured', comp.emailRoutingConfigured !== false],
             ['HTTPS Canonical Domain', comp.httpsCanonicalConfigured],
             ['Privacy & Cookie Banner Active', comp.privacyPolicyAndCookieBannerActive],
             ['Admin Portal No-Index Protected', true]

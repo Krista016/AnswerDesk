@@ -114,14 +114,26 @@ module.exports = async function handler(req, res) {
 
     // 4. Google & Meta Ads Compliance Check
     const warnings = config ? collectConfigWarnings(config) : [];
+    const phoneWarnings = warnings.filter(w => /555|phone/i.test(w));
+    const emailWarnings = warnings.filter(w => /email/i.test(w));
     const phoneConfigured = Boolean(config && config.phone && config.phone.masterNumber);
     checks.push({
         name: 'Google & Meta Ads Policy Guard',
-        ok: warnings.length === 0,
+        ok: phoneWarnings.length === 0,
         latencyMs: 0,
-        detail: warnings.length === 0
+        detail: phoneWarnings.length === 0
             ? (phoneConfigured ? 'Real business number & consent guard active' : 'Zero fake 555 numbers; Chat-Only Safe Mode active')
-            : warnings.join('; ')
+            : phoneWarnings.join('; ')
+    });
+
+    // 5. Email Routing Readiness
+    checks.push({
+        name: 'Email Routing Configuration',
+        ok: emailWarnings.length === 0,
+        latencyMs: 0,
+        detail: emailWarnings.length === 0
+            ? (config?.email?.masterEmail ? `Master email active (${config.email.masterEmail})` : 'Dedicated section emails active or Contact Form fallback')
+            : emailWarnings.join('; ')
     });
 
     const allOk = checks.every(c => c.ok);
