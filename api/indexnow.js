@@ -37,33 +37,79 @@ module.exports = async function handler(req, res) {
         }
 
         // IndexNow accepts up to 10,000 URLs per POST
-        const payload = {
+        const payload = JSON.stringify({
             host: SITE_HOST,
             key: INDEXNOW_KEY,
             keyLocation: `https://${SITE_HOST}/${INDEXNOW_KEY}.txt`,
             urlList: urlList.slice(0, 10000)
-        };
-
-        const idxRes = await fetch('https://api.indexnow.org/indexnow', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json; charset=utf-8' },
-            body: JSON.stringify(payload)
         });
-        const respText = await idxRes.text().catch(() => '');
+        const rssUrl = `https://${SITE_HOST}/rss.xml`;
+        const webSubBody = `hub.mode=publish&hub.url=${encodeURIComponent(rssUrl)}`;
 
-        if (!idxRes.ok && idxRes.status !== 202) {
+        const endpoints = [
+            {
+                name: 'IndexNow Global',
+                url: 'https://api.indexnow.org/indexnow',
+                headers: { 'Content-Type': 'application/json; charset=utf-8' },
+                body: payload,
+                isIndexNow: true
+            },
+            {
+                name: 'Bing IndexNow Direct',
+                url: 'https://www.bing.com/indexnow',
+                headers: { 'Content-Type': 'application/json; charset=utf-8' },
+                body: payload,
+                isIndexNow: true
+            },
+            {
+                name: 'Google WebSub Hub',
+                url: 'https://pubsubhubbub.appspot.com/',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: webSubBody,
+                isIndexNow: false
+            }
+        ];
+
+        const settled = await Promise.allSettled(
+            endpoints.map(async (ep) => {
+                const resp = await fetch(ep.url, {
+                    method: 'POST',
+                    headers: ep.headers,
+                    body: ep.body
+                });
+                const ok = resp.ok || resp.status === 202 || resp.status === 204;
+                return { name: ep.name, status: resp.status, ok, isIndexNow: ep.isIndexNow };
+            })
+        );
+
+        const channels = settled.map((result, idx) => {
+            if (result.status === 'fulfilled') {
+                return { name: result.value.name, status: result.value.status, ok: result.value.ok };
+            }
+            return { name: endpoints[idx].name, status: 0, ok: false, error: result.reason?.message || 'Request failed' };
+        });
+
+        const indexNowResults = settled
+            .filter(r => r.status === 'fulfilled' && r.value.isIndexNow)
+            .map(r => r.value);
+        const anyIndexNowOk = indexNowResults.some(r => r.ok);
+        const primaryStatus = indexNowResults[0]?.status || channels[0]?.status || 502;
+
+        if (!anyIndexNowOk) {
             return sendJson(res, 502, {
                 success: false,
-                status: idxRes.status,
-                error: `IndexNow returned HTTP ${idxRes.status}: ${respText.slice(0, 200)}`
+                status: primaryStatus,
+                error: 'All IndexNow endpoints failed',
+                channels
             });
         }
 
         return sendJson(res, 200, {
             success: true,
-            submittedCount: payload.urlList.length,
-            status: idxRes.status,
-            engine: 'IndexNow (Bing, Copilot, ChatGPT Search, Yandex, Seznam)'
+            submittedCount: Math.min(urlList.length, 10000),
+            status: primaryStatus,
+            engine: 'IndexNow (Bing, Copilot, ChatGPT Search, Yandex, Seznam) + Google WebSub',
+            channels
         });
     } catch (err) {
         return sendJson(res, 500, { success: false, error: err.message });

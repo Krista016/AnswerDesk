@@ -1490,7 +1490,7 @@ function writeRssFeed(articles) {
     const otherGuides = articles
         .filter(a => !dec30Set.has(a.id) && !newSet.has(a.id))
         .slice(0, 50);
-    const feedGuides = [...dec30Guides.slice(0, 60), ...dec11Guides, ...otherGuides];
+    const feedGuides = [...dec30Guides.slice(-150).reverse(), ...dec11Guides, ...otherGuides];
 
     const lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1501,7 +1501,8 @@ function writeRssFeed(articles) {
         `    <description>Verified step-by-step troubleshooting guides (${articles.length}+) across Tech, Windows, Mac, Automotive, Home Appliances, Pets, Legal, and Financial guidance.</description>`,
         '    <language>en-us</language>',
         `    <lastBuildDate>${buildDate}</lastBuildDate>`,
-        `    <atom:link href="${SITE_ORIGIN}/rss.xml" rel="self" type="application/rss+xml"/>`
+        `    <atom:link href="${SITE_ORIGIN}/rss.xml" rel="self" type="application/rss+xml"/>`,
+        '    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>'
     ];
 
     for (const item of coreItems) {
@@ -1585,7 +1586,7 @@ function writeLlmsFiles(articles, counts) {
     fs.writeFileSync(path.join(__dirname, 'llms-full.txt'), fullLines.join('\n'), 'utf8');
 }
 
-// Generate robots.txt + IndexNow key + IndexNow submission helper
+// Generate robots.txt + IndexNow key + IndexNow / WebSub submission helper
 function writeCrawlAndIndexNowFiles(articles) {
     const robots = [
         'User-agent: *',
@@ -1595,41 +1596,60 @@ function writeCrawlAndIndexNowFiles(articles) {
         '',
         '# Search Engines',
         'User-agent: Googlebot',
-        'Allow: /',
-        '',
         'User-agent: Bingbot',
+        'User-agent: Slurp',
+        'User-agent: DuckDuckBot',
+        'User-agent: YandexBot',
+        'User-agent: Applebot',
         'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
         '',
-        '# AI Search & LLM Indexing Bots',
-        'User-agent: GPTBot',
-        'Allow: /',
-        '',
+        '# OpenAI / ChatGPT Search',
         'User-agent: OAI-SearchBot',
-        'Allow: /',
-        '',
+        'User-agent: GPTBot',
         'User-agent: ChatGPT-User',
         'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
         '',
-        'User-agent: PerplexityBot',
+        '# Meta AI',
+        'User-agent: meta-externalagent',
+        'User-agent: meta-externalfetcher',
+        'User-agent: FacebookBot',
+        'User-agent: facebookexternalhit',
         'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
         '',
-        'User-agent: ClaudeBot',
-        'Allow: /',
-        '',
-        'User-agent: anthropic-ai',
-        'Allow: /',
-        '',
+        '# Google AI / Gemini',
         'User-agent: Google-Extended',
         'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
         '',
+        '# Perplexity, Claude, Apple AI & Open AI Crawlers',
+        'User-agent: PerplexityBot',
+        'User-agent: Perplexity-User',
+        'User-agent: ClaudeBot',
+        'User-agent: Claude-SearchBot',
+        'User-agent: Claude-User',
+        'User-agent: anthropic-ai',
         'User-agent: Applebot-Extended',
+        'User-agent: DuckAssistBot',
+        'User-agent: Amazonbot',
+        'User-agent: MistralAI-User',
+        'User-agent: CCBot',
         'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
         '',
         `# LLM Knowledge Base Indexes`,
         `# ${SITE_ORIGIN}/llms.txt`,
         `# ${SITE_ORIGIN}/llms-full.txt`,
         '',
         `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
+        `Sitemap: ${SITE_ORIGIN}/rss.xml`,
         ''
     ].join('\n');
     fs.writeFileSync(path.join(__dirname, 'robots.txt'), robots, 'utf8');
@@ -1637,10 +1657,11 @@ function writeCrawlAndIndexNowFiles(articles) {
     // IndexNow verification key file in site root
     fs.writeFileSync(path.join(__dirname, `${INDEXNOW_KEY}.txt`), `${INDEXNOW_KEY}\n`, 'utf8');
 
-    // IndexNow submission script for Bing + ChatGPT Search instant indexing after deployment
+    // Multi-engine discovery submission script (IndexNow + Bing + Yandex + Google WebSub + Superfeedr)
     ensureDir(path.join(__dirname, 'scripts'));
     const submitScript = `#!/usr/bin/env node
-// Submit all AnswerDesk URLs to IndexNow (Bing, ChatGPT Search, Yandex, Seznam, Naver)
+// Submit all AnswerDesk URLs to IndexNow (Bing, ChatGPT Search, Copilot, DuckDuckGo, Yahoo, Yandex, Seznam, Naver)
+// and notify WebSub hubs (Google PubSubHubbub & Superfeedr) of the updated RSS feed.
 // Run AFTER deploying your latest build to Vercel or your custom domain:
 //   node scripts/submit-indexnow.js
 //   SITE_ORIGIN=https://yourdomain.com node scripts/submit-indexnow.js
@@ -1654,26 +1675,83 @@ const SITE_ORIGIN = (process.env.SITE_ORIGIN || '${SITE_ORIGIN}').replace(/\\/+$
 const HOST = new URL(SITE_ORIGIN).host;
 const KEY = '${INDEXNOW_KEY}';
 const KEY_LOCATION = SITE_ORIGIN + '/' + KEY + '.txt';
+const RSS_URL = SITE_ORIGIN + '/rss.xml';
 
 const sitemap = fs.readFileSync(path.join(__dirname, '..', 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(m => m[1].replace(/^https?:\\/\\/[^/]+/, SITE_ORIGIN));
 
 (async () => {
-    console.log(\`Submitting \${urls.length} URLs for host \${HOST} via IndexNow...\`);
-    const payload = {
+    console.log(\`Pinging discovery endpoints for \${urls.length} URLs (\${HOST}) and feed \${RSS_URL}...\`);
+    const indexNowPayload = JSON.stringify({
         host: HOST,
         key: KEY,
         keyLocation: KEY_LOCATION,
-        urlList: urls
-    };
-    const res = await fetch('https://api.indexnow.org/indexnow', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json; charset=utf-8' },
-        body: JSON.stringify(payload)
+        urlList: urls.slice(0, 10000)
     });
-    const text = await res.text();
-    console.log('IndexNow HTTP status:', res.status, text || 'OK');
-    if (!res.ok) process.exit(1);
+    const webSubBody = 'hub.mode=publish&hub.url=' + encodeURIComponent(RSS_URL);
+
+    const targets = [
+        {
+            name: 'IndexNow Global (Bing, ChatGPT Search, Copilot, DuckDuckGo, Yahoo, Yandex, Seznam, Naver)',
+            url: 'https://api.indexnow.org/indexnow',
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            body: indexNowPayload,
+            required: true
+        },
+        {
+            name: 'Bing IndexNow Direct (Bing & ChatGPT Search)',
+            url: 'https://www.bing.com/indexnow',
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            body: indexNowPayload,
+            required: true
+        },
+        {
+            name: 'Yandex IndexNow Direct',
+            url: 'https://yandex.com/indexnow',
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            body: indexNowPayload,
+            required: false
+        },
+        {
+            name: 'Google WebSub Hub (PubSubHubbub)',
+            url: 'https://pubsubhubbub.appspot.com/',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: webSubBody,
+            required: false
+        },
+        {
+            name: 'Superfeedr WebSub Hub',
+            url: 'https://pubsubhubbub.superfeedr.com/',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: webSubBody,
+            required: false
+        }
+    ];
+
+    let indexNowGlobalOk = false;
+    let bingDirectOk = false;
+
+    for (const target of targets) {
+        try {
+            const res = await fetch(target.url, {
+                method: 'POST',
+                headers: target.headers,
+                body: target.body
+            });
+            const text = (await res.text().catch(() => '')).trim().replace(/\\s+/g, ' ').slice(0, 160);
+            const ok = res.ok || res.status === 202 || res.status === 204;
+            console.log(\`[\${ok ? 'OK' : 'FAIL'}] \${target.name} -> \${target.url} | HTTP \${res.status} \${text || 'OK'}\`);
+            if (target.url === 'https://api.indexnow.org/indexnow' && ok) indexNowGlobalOk = true;
+            if (target.url === 'https://www.bing.com/indexnow' && ok) bingDirectOk = true;
+        } catch (err) {
+            console.log(\`[ERR] \${target.name} -> \${target.url} | \${err.message}\`);
+        }
+    }
+
+    if (!indexNowGlobalOk && !bingDirectOk) {
+        console.error('Both api.indexnow.org and www.bing.com/indexnow failed.');
+        process.exit(1);
+    }
 })();
 `;
     fs.writeFileSync(path.join(__dirname, 'scripts', 'submit-indexnow.js'), submitScript, 'utf8');
